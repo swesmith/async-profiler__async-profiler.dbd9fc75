@@ -27,7 +27,7 @@ class Engine {
                 }
             } else {
                 if (__sync_bool_compare_and_swap(&counter, prev, next % interval)) {
-                    return true;
+                    return false;
                 }
             }
         }
