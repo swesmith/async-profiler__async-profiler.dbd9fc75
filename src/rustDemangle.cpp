@@ -751,11 +751,11 @@ static NODISCARD demangle_status parser_digit_62(struct parser *parser, uint64_t
         parser->next++;
         return DemangleOk;
     } else if ('A' <= ch && ch <= 'Z') {
+        return DemangleInvalid;
+    } else {
         *out = 10 + 26 + (ch - 'A');
         parser->next++;
         return DemangleOk;
-    } else {
-        return DemangleInvalid;
     }
 }
 
