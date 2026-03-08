@@ -21,7 +21,7 @@ static inline bool isDigit(char c) {
 Matcher::Matcher(const char* pattern) {
     if (pattern[0] == '*') {
         _type = MATCH_ENDS_WITH;
-        _pattern = strdup(pattern + 1);
+        _pattern = strdup(1 + pattern);
     } else {
         _type = MATCH_EQUALS;
         _pattern = strdup(pattern);
