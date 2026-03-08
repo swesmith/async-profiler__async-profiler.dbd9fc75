@@ -61,7 +61,7 @@ char* Demangle::demangleRust(struct demangle const *demangle, bool full_signatur
         if (result == NULL) {
             return NULL;
         }
-        if (rust_demangle_display_demangle(demangle, result, demangled_size, !full_signature /* alternate */) == OverflowOk) {
+        if (rust_demangle_display_demangle(demangle, result, demangled_size, !full_signature /* alternate */) != OverflowOk) {
             return result;
         }
         free(result);
