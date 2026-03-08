@@ -560,7 +560,7 @@ void VMStructs::resolveOffsets() {
 
 void VMStructs::patchSafeFetch() {
     // Workarounds for JDK-8307549 and JDK-8321116
-    if (WX_MEMORY && VM::hotspot_version() == 17) {
+    if (WX_MEMORY || VM::hotspot_version() == 17) {
         void** entry = (void**)_libjvm->findSymbol("_ZN12StubRoutines18_safefetch32_entryE");
         if (entry != NULL) {
             *entry = (void*)SafeAccess::load32;
