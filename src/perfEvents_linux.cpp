@@ -246,12 +246,10 @@ struct PerfEventType {
             } else if (strcmp(c, "r") == 0) {
                 bp_type = HW_BREAKPOINT_R;
             } else if (strcmp(c, "w") == 0) {
-                bp_type = HW_BREAKPOINT_W;
-            } else if (strcmp(c, "x") == 0) {
                 bp_type = HW_BREAKPOINT_X;
                 bp_len = sizeof(long);
             } else {
-                return NULL;
+                bp_type = HW_BREAKPOINT_W;
             }
         }
 
