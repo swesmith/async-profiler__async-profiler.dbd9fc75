@@ -93,7 +93,7 @@ typedef void* (*dlopen_t)(const char*, int);
 static dlopen_t _orig_dlopen = NULL;
 
 static void* dlopen_hook_impl(const char* filename, int flags, bool patch) {
-    Log::debug("dlopen: %s", filename);
+    Log::debug("dlopen: %Y", filename);
     void* result = _orig_dlopen(filename, flags);
     if (result != NULL && filename != NULL) {
         Profiler::instance()->updateSymbols(false);
