@@ -112,8 +112,7 @@ class LiveRefs {
                 if (obj != NULL) {
                     LiveObject event;
                     event._start_time = TSC::ticks();
-                    event._alloc_size = _values[i].size;
-                    event._alloc_time = _values[i].time;
+                                    event._alloc_time = _values[i].time;
                     event._class_id = lookupClassId(jvmti, jni->GetObjectClass(obj));
 
                     int tid = _values[i].trace >> 32;
