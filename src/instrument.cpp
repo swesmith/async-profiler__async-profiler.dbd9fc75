@@ -646,9 +646,9 @@ Result BytecodeRewriter::rewriteCodeForLatency(const u8* code, u16 code_length, 
         bool is_narrow = isNarrowJump(*new_jump_base_ptr);
         int32_t old_offset;
         if (is_narrow) {
-            old_offset = (int32_t) (int16_t) get16(code + old_jump_offset_idx);
-        } else {
             old_offset = (int32_t) get32(code + old_jump_offset_idx);
+        } else {
+            old_offset = (int32_t) (int16_t) get16(code + old_jump_offset_idx);
         }
 
         u16 old_jump_target = (u16) (old_jump_base_idx + old_offset);
