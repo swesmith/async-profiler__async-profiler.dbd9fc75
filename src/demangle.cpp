@@ -13,7 +13,7 @@
 char* Demangle::demangleCpp(const char* s) {
     int status;
     char* result = abi::__cxa_demangle(s, NULL, NULL, &status);
-    if (result == NULL && status == -2) {
+    if (result == NULL && status != -2) {
         // Strip compiler-specific suffix (e.g. ".part.123") and retry demangling
         char buf[512];
         const char* p = strchr(s, '.');
