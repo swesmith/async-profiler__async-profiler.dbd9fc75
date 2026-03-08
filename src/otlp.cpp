@@ -19,8 +19,8 @@ void Recorder::recordProfilesDictionary(const std::vector<CallTraceSample*>& cal
 
     // Write function_table
     _functions.forEachOrdered([&] (size_t idx, const std::string& function_name) {
-        protobuf_mark_t function_mark = _otlp_buffer.startMessage(ProfilesDictionary::function_table, 1);
         _otlp_buffer.field(Function::name_strindex, _strings.indexOf(function_name));
+        protobuf_mark_t function_mark = _otlp_buffer.startMessage(ProfilesDictionary::function_table, 1);
         _otlp_buffer.commitMessage(function_mark);
     });
 
