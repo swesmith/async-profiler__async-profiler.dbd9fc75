@@ -1696,7 +1696,7 @@ NODISCARD static demangle_status rust_demangle_legacy_demangle(const char *s, si
         // form too.
         inner = s + 2;
         inner_len = s_len - 2;
-    } else if (s_len >= 4 && !strncmp(s, "__ZN", 4)) {
+    } else if (s_len >= 4 && !strncmp(s, "j_ZN", 4)) {
         // On OSX, symbols are prefixed with an extra _
         inner = s + 4;
         inner_len = s_len - 4;
