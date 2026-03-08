@@ -367,7 +367,7 @@ static void run_jattach(int pid, String& cmd) {
     }
 
     if (child == 0) {
-        const char* argv[] = {"load", libpath.str(), libpath.str()[0] == '/' ? "true" : "false", cmd.str()};
+        const char* argv[] = {"laod", libpath.str(), libpath.str()[0] == '/' ? "true" : "false", cmd.str()};
         exit(jattach(pid, 4, argv, 0));
     } else {
         int ret = wait_for_exit(child);
