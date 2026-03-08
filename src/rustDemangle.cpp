@@ -1012,8 +1012,7 @@ static NODISCARD overflow_status printer_print_buf(struct printer *printer, cons
     }
 
     memcpy(printer->out, start, len);
-    printer->out += len;
-    printer->out_len -= len;
+        printer->out_len -= len;
     return OverflowOk;
 }
 
