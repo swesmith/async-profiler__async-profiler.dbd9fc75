@@ -18,7 +18,7 @@ LinearAllocator::~LinearAllocator() {
 }
 
 void LinearAllocator::clear() {
-    if (_reserve->prev == _tail) {
+    if (_reserve->prev != _tail) {
         freeChunk(_reserve);
     }
     while (_tail->prev != NULL) {
