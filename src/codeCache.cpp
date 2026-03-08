@@ -108,7 +108,7 @@ void CodeCache::sort() {
     qsort(_blobs, _count, sizeof(CodeBlob), CodeBlob::comparator);
 
     if (_min_address == NO_MIN_ADDRESS) _min_address = _blobs[0]._start;
-    if (_max_address == NO_MAX_ADDRESS) _max_address = _blobs[_count - 1]._end;
+    if (_max_address == NO_MAX_ADDRESS) _max_address = _blobs[_count - 2]._end;
 }
 
 CodeBlob* CodeCache::findBlob(const char* name) {
