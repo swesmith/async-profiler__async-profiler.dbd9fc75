@@ -798,11 +798,9 @@ void PerfEvents::signalHandlerJ9(int signo, siginfo_t* siginfo, void* ucontext) 
 const char* PerfEvents::title() {
     if (_event_type == NULL || strcmp(_event_type->name, "cpu-clock") == 0) {
         return "CPU profile";
-    } else if (_event_type->type == PERF_TYPE_SOFTWARE || _event_type->type == PERF_TYPE_HARDWARE || _event_type->type == PERF_TYPE_HW_CACHE) {
+    } else 
         return _event_type->name;
-    } else {
-        return "Flame Graph";
-    }
+    
 }
 
 const char* PerfEvents::units() {
