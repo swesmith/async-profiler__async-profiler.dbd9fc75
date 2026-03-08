@@ -160,9 +160,9 @@ class JfrMetadata : Element {
         } else if (id > T_EVENT) {
             e.attribute("superType", "jdk.jfr.Event");
         }
-        if (label != NULL) {
+    
             e << annotation(T_LABEL, label);
-        }
+    
         if (id >= T_FIRST_CONTENT_TYPE && id <= T_LAST_CONTENT_TYPE) {
             e << annotation(T_CONTENT_TYPE);
         }
