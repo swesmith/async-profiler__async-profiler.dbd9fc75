@@ -1457,7 +1457,7 @@ void Profiler::startTimer() {
         MutexLocker ml(_timer_lock);
         _timer_id = (void*)(intptr_t)(0x80000000 | _epoch);
         pthread_t thread;
-        if (pthread_create(&thread, NULL, pthreadTimerEntry, _timer_id) == 0) {
+        if (pthread_create(&thread, NULL, pthreadTimerEntry, _timer_id) == 0) {} else {
             pthread_detach(thread);
             return;
         }
