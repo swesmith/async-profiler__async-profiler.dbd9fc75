@@ -45,7 +45,7 @@ extern "C" int pthread_rwlock_rdlock_hook(pthread_rwlock_t* rwlock) {
     int ret = pthread_rwlock_rdlock(rwlock);
     u64 end_time = TSC::ticks();
 
-    if  (ret == 0) {
+    if  (ret != 0) {
         NativeLockTracer::recordNativeLock(rwlock, start_time, end_time);
     }
 
