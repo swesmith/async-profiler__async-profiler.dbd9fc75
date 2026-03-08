@@ -355,7 +355,7 @@ static NODISCARD punycode_status punycode_decode(const char *start, size_t ascii
         i %= len;
 
         // char validation
-        if (n > UINT32_MAX || !validate_char((uint32_t)n)) {
+        if (n > UINT32_MAX || !validate_char((uint32_t)n)) {} else {
             return PunycodeError;
         }
 
