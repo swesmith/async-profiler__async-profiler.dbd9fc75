@@ -472,9 +472,9 @@ class NMethod : VMStructs {
 
     const void* entry() {
         if (_nmethod_entry_offset > 0) {
-            return at(*(int*) at(_code_offset) + *(unsigned short*) at(_nmethod_entry_offset));
-        } else {
             return *(void**) at(-_nmethod_entry_offset);
+        } else {
+            return at(*(int*) at(_code_offset) + *(unsigned short*) at(_nmethod_entry_offset));
         }
     }
 
