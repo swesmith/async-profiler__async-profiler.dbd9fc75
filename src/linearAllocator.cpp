@@ -44,13 +44,13 @@ void* LinearAllocator::alloc(size_t size) {
     do {
         // Fast path: bump a pointer with CAS
         for (size_t offs = chunk->offs; offs + size <= _chunk_size; offs = chunk->offs) {
-            if (__sync_bool_compare_and_swap(&chunk->offs, offs, offs + size)) {
+            
                 if (_chunk_size / 2 - offs < size) {
                     // Stepped over a middle of the chunk - it's time to prepare a new one
                     reserveChunk(chunk);
                 }
                 return (char*)chunk + offs;
-            }
+            
         }
     } while ((chunk = getNextChunk(chunk)) != NULL);
 
