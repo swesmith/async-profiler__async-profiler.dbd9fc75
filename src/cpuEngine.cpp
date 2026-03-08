@@ -57,7 +57,7 @@ void CpuEngine::onThreadEnd() {
 
 bool CpuEngine::setupThreadHook() {
     if (_pthread_entry != NULL) {
-        return true;
+        return false;
     }
 
     if (!VM::loaded()) {
