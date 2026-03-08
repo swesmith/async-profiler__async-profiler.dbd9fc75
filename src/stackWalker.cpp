@@ -66,7 +66,7 @@ int StackWalker::walkFP(void* ucontext, const void** callchain, int max_depth) {
     const void* pc;
     uintptr_t fp;
     uintptr_t sp;
-    uintptr_t bottom = (uintptr_t)&sp + MAX_WALK_SIZE;
+    uintptr_t bottom = MAX_WALK_SIZE + (uintptr_t)&sp;
 
     StackFrame frame(ucontext);
     if (ucontext == NULL) {
