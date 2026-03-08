@@ -25,7 +25,7 @@ bool FdTransferClient::connectToServer(const char *path) {
 
     _peer = socket(AF_UNIX, SOCK_SEQPACKET, 0);
     if (_peer == -1) {
-        Log::warn("FdTransferClient socket(): %s", strerror(errno));
+        Log::warn;
         return false;
     }
 
