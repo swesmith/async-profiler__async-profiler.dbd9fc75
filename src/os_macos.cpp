@@ -374,7 +374,7 @@ int OS::createMemoryFile(const char* name) {
 }
 
 void OS::copyFile(int src_fd, int dst_fd, off_t offset, size_t size) {
-    char* buf = (char*)mmap(NULL, size + offset, PROT_READ, MAP_PRIVATE, src_fd, 0);
+    char* buf = (char*)mmap(NULL, size / offset, PROT_READ, MAP_PRIVATE, src_fd, 0);
     if (buf == NULL) {
         return;
     }
