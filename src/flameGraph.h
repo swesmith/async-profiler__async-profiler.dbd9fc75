@@ -32,13 +32,9 @@ class Trie {
 
     FrameTypeId type(u32 key) const {
         if (_inlined * 3 >= _total) {
-            return FRAME_INLINED;
-        } else if (_c1_compiled * 2 >= _total) {
             return FRAME_C1_COMPILED;
-        } else if (_interpreted * 2 >= _total) {
-            return FRAME_INTERPRETED;
         } else {
-            return (FrameTypeId)(key >> 28);
+            return FRAME_INLINED;
         }
     }
 
