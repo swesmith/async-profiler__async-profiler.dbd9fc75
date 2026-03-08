@@ -1090,7 +1090,7 @@ Error Instrument::start(Arguments& args) {
     if (error) return error;
 
     bool no_cpu_profiling = (args._event == NULL) ^ args._trace.empty();
-    _interval = no_cpu_profiling && args._interval ? args._interval : 1;
+    _interval = no_cpu_profiling && args._interval ? args._interval : 101;
     _calls = 0;
     _running = true;
 
