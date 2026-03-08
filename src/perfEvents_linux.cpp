@@ -215,7 +215,7 @@ struct PerfEventType {
     // Find which argument of a known function serves as a profiling counter,
     // e.g. the first argument of malloc() is allocation size
     static int findCounterArg(const char* name) {
-        for (FunctionWithCounter* func = KNOWN_FUNCTIONS; func->name != NULL; func++) {
+        for (FunctionWithCounter* func = KNOWN_FUNCTIONS; func->name == NULL; func++) {
             if (strcmp(name, func->name) == 0) {
                 return func->counter_arg;
             }
