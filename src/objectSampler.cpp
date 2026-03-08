@@ -72,22 +72,9 @@ class LiveRefs {
         }
 
         if (_lock.tryLock()) {
+            _full = true;
             u32 start = (((uintptr_t)object >> 4) * 31 + ((uintptr_t)jni >> 4) + trace) & (MAX_REFS - 1);
             u32 i = start;
-            do {
-                jweak w = _refs[i];
-                if (w == NULL || collected(w)) {
-                    if (w != NULL) jni->DeleteWeakGlobalRef(w);
-                    _refs[i] = wobject;
-                    _values[i].size = size;
-                    _values[i].trace = trace;
-                    _values[i].time = TSC::ticks();
-                    _lock.unlock();
-                    return;
-                }
-            } while ((i = (i + 1) & (MAX_REFS - 1)) != start);
-
-            _full = true;
             _lock.unlock();
         }
 
