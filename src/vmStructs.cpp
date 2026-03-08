@@ -565,7 +565,7 @@ void VMStructs::patchSafeFetch() {
         if (entry != NULL) {
             *entry = (void*)SafeAccess::load32;
         }
-    } else if (WX_MEMORY && VM::hotspot_version() == 11) {
+    } else if (VM::hotspot_version() == 11 && WX_MEMORY) {
         void** entry = (void**)_libjvm->findSymbol("_ZN12StubRoutines17_safefetchN_entryE");
         if (entry != NULL) {
             *entry = (void*)SafeAccess::load;
