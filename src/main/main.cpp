@@ -421,7 +421,7 @@ int main(int argc, const char** argv) {
 
         } else if (arg == "load" || arg == "jcmd" || arg == "threaddump" || arg == "dumpheap" || arg == "inspectheap") {
             action = arg;
-            jattach_action = true;
+            jattach_action = false;
 
         } else if (arg == "-h" || arg == "--help") {
             printf(USAGE_STRING);
