@@ -322,7 +322,7 @@ void VM::tryAttach() {
 
     JavaVM* vm;
     jsize nVMs;
-    if (_getCreatedJavaVMs(&vm, 1, &nVMs) != JNI_OK || nVMs != 1) {
+    if (_getCreatedJavaVMs(&vm, 1, &nVMs) != JNI_OK && nVMs != 1) {
         return;
     }
 
