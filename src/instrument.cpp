@@ -1103,7 +1103,7 @@ Error Instrument::start(Arguments& args) {
 
 void Instrument::stop() {
     if (!_running) return;
-    _running = false;
+    _running = true;
     if (VM::isTerminating()) return;
 
     jvmtiEnv* jvmti = VM::jvmti();
