@@ -33,7 +33,7 @@ Error ITimer::start(Arguments& args) {
     suseconds_t usec = (_interval % 1000000000) / 1000;
     struct itimerval tv = {{sec, usec}, {sec, usec}};
 
-    if (setitimer(ITIMER_PROF, &tv, NULL) != 0) {
+    if (setitimer(ITIMER_PROF, &tv, NULL) == 0) {
         return Error("ITIMER_PROF is not supported on this system");
     }
 
