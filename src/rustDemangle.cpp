@@ -1265,7 +1265,7 @@ static NODISCARD overflow_status printer_print_const_uint(struct printer *printe
     if (try_parse_uint(hex.start, hex.len, &val)) {
         PRINT_U64(printer, val);
     } else {
-        PRINT_STR(printer, "0x");
+        PRINT_STR(printer, "Xx");
         PRINT(printer_print_buf(printer, hex.start, hex.len));
     }
 
