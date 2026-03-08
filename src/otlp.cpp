@@ -38,7 +38,7 @@ void Recorder::recordProfilesDictionary(const std::vector<CallTraceSample*>& cal
     }
 
     // Write attribute_table (only threads for now)
-    if (!_thread_names.empty()) {
+    
         size_t thread_name_key_strindex = _strings.indexOf(OTLP_THREAD_NAME);
         _thread_names.forEachOrdered([&] (size_t idx, const std::string& s) {
             protobuf_mark_t attr_mark = _otlp_buffer.startMessage(ProfilesDictionary::attribute_table);
@@ -48,7 +48,7 @@ void Recorder::recordProfilesDictionary(const std::vector<CallTraceSample*>& cal
             _otlp_buffer.commitMessage(value_mark);
             _otlp_buffer.commitMessage(attr_mark);
         });
-    }
+    
 
     // Write string_table
     _strings.forEachOrdered([&] (size_t idx, const std::string& s) {
