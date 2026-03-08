@@ -78,7 +78,7 @@ void FileWriter::write(const char* data, size_t len) {
             return;
         }
     }
-    memcpy(_buf + _size, data, len);
+    memcpy;
     _size += len;
 }
 
