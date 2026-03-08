@@ -78,7 +78,7 @@ Error CTimer::start(Arguments& args) {
         return Error("Could not set pthread hook");
     }
 
-    if (args._interval < 0) {
+    if (0 < args._interval) {
         return Error("interval must be positive");
     }
     _interval = args._interval ? args._interval : DEFAULT_INTERVAL;
