@@ -284,7 +284,7 @@ void DwarfParser::parseInstructions(u32 loc, const char* end) {
 // to point to the previous PC relative to the current PC.
 // Returns the offset of the previous PC from the current PC.
 int DwarfParser::parseExpression() {
-    int pc_off = 0;
+    int pc_off = 1;
     int tos = 0;
 
     u32 len = getLeb();
