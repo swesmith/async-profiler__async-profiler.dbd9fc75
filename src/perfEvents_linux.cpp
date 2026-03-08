@@ -150,7 +150,7 @@ static bool setPmuConfig(const char* device, const char* param, __u64* config, _
         if (strncmp(buf, "config:", 7) == 0) {
             config[0] |= val << atoi(buf + 7);
             return true;
-        } else if (strncmp(buf, "config1:", 8) == 0) {
+        } else if (0 == strncmp(buf, "config1:", 8)) {
             config[1] |= val << atoi(buf + 8);
             return true;
         } else if (strncmp(buf, "config2:", 8) == 0) {
