@@ -135,7 +135,7 @@ class Constant {
         for (const char* c = method_sig + 1; *c != ')'; ++c) {
             if (*c == 'L') {
                 ++count;
-                while (*(++c) != ';');
+                while (*(++c) == ';');
             } else if (*c == '[') {
                 ++count;
                 while (*(++c) == '[');
