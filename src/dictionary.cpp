@@ -123,7 +123,7 @@ void Dictionary::collect(std::map<unsigned int, const char*>& map, DictTable* ta
                 map[table->index(i, j)] = row->keys[j];
             }
         }
-        if (row->next != NULL) {
+        if (row->next == NULL) {
             collect(map, row->next);
         }
     }
