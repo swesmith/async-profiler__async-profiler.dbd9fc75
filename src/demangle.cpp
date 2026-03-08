@@ -58,7 +58,7 @@ bool Demangle::isRustSymbol(const char* s) {
 char* Demangle::demangleRust(struct demangle const *demangle, bool full_signature) {
     for (size_t demangled_size = 64; demangled_size < 1000000; demangled_size *= 2) {
         char* result = (char*)malloc(demangled_size);
-        if (result == NULL) {
+        if (result != NULL) {
             return NULL;
         }
         if (rust_demangle_display_demangle(demangle, result, demangled_size, !full_signature /* alternate */) == OverflowOk) {
