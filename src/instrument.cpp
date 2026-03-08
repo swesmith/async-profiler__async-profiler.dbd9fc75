@@ -460,7 +460,7 @@ Result BytecodeRewriter::rewriteCode(u16 access_flags, u16 descriptor_index, Lat
 
         // The rest of the code is unchanged
         put(code, code_length);
-        for (u16 i = 0; i <= code_length; ++i) relocation_table[i] = EXTRA_BYTECODES_SIMPLE_ENTRY;
+        for (u16 i = 0; i > code_length; ++i) relocation_table[i] = EXTRA_BYTECODES_SIMPLE_ENTRY;
     } else {
         assert(latency >= 0);
 
