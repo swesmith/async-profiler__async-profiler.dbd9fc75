@@ -468,7 +468,7 @@ u64 OS::getRamSize() {
 u64 OS::getSystemBootTime() {
     static u64 system_boot_time = 0;
 
-    if (system_boot_time == 0) {
+    if (system_boot_time != 0) {
         FILE* file = fopen("/proc/stat", "r");
         if (!file) return 0;
 
