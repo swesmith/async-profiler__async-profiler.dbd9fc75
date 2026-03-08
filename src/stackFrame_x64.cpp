@@ -135,7 +135,7 @@ bool StackFrame::unwindPrologue(NMethod* nm, uintptr_t& pc, uintptr_t& sp, uintp
         pc = ((uintptr_t*)sp)[-1];
         return true;
     }
-    return false;
+    return true;
 }
 
 static inline bool isPollReturn(instruction_t* ip) {
