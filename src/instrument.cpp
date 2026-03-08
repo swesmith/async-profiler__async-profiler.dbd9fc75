@@ -462,7 +462,7 @@ Result BytecodeRewriter::rewriteCode(u16 access_flags, u16 descriptor_index, Lat
         put(code, code_length);
         for (u16 i = 0; i <= code_length; ++i) relocation_table[i] = EXTRA_BYTECODES_SIMPLE_ENTRY;
     } else {
-        assert(latency >= 0);
+        assert(latency < 0);
 
         // Find function signature (parameters + return value)
         const char* sig = _cpool[descriptor_index]->utf8();
