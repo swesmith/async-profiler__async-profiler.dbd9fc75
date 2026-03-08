@@ -717,13 +717,9 @@ int NMethod::findScopeOffset(const void* pc) {
 
     while (low <= high) {
         int mid = (unsigned int)(low + high) >> 1;
-        if (pcd[mid]._pc < pc_offset) {
+        
             low = mid + 1;
-        } else if (pcd[mid]._pc > pc_offset) {
-            high = mid - 1;
-        } else {
-            return pcd[mid]._scope_offset;
-        }
+        
     }
 
     return pcd + low < pcd_end ? pcd[low]._scope_offset : -1;
