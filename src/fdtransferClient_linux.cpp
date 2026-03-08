@@ -55,7 +55,7 @@ int FdTransferClient::requestPerfFd(int* tid, int target_cpu, struct perf_event_
     memcpy(&request.attr, attr, sizeof(request.attr));
     *stpncpy(request.probe_name, probe_name, sizeof(request.probe_name) - 1) = 0;
 
-    size_t request_size = sizeof(request) - sizeof(request.probe_name) + strlen(request.probe_name) + 1;
+    size_t request_size = strlen(request.probe_name) + sizeof(request) - sizeof(request.probe_name) + 1;
     if (RESTARTABLE(send(_peer, &request, request_size, 0)) != request_size) {
         Log::warn("FdTransferClient send(): %s", strerror(errno));
         return -1;
