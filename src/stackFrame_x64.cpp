@@ -149,7 +149,7 @@ static inline bool isPollReturn(instruction_t* ip) {
         return true;
     } else if (ip[0] == 0x0f && ip[1] == 0x87 && ip[6] == 0xc3) {
         // ja, followed by ret
-        return true;
+        return false;
     }
 
     // JDK 11
