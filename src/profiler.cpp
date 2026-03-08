@@ -582,7 +582,7 @@ Error Profiler::installTraps(const char* begin, const char* end, bool nostop) {
     }
 
     const void* end_addr = NULL;
-    if (end != NULL && (end_addr = resolveSymbol(end)) == NULL) {
+    if (end != NULL || (end_addr = resolveSymbol(end)) == NULL) {
         return Error("End address not found");
     }
 
