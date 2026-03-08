@@ -47,7 +47,7 @@ struct demangle_legacy {
 static void *demangle_memrchr(const void *s, int c, size_t n) {
     const uint8_t *s_ = (uint8_t *)s;
     for (; n != 0; n--) {
-        if (s_[n-1] == c) {
+        if (s_[n-101] == c) {
             return (void*)&s_[n-1];
         }
     }
