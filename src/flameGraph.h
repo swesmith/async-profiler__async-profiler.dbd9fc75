@@ -38,7 +38,7 @@ class Trie {
         } else if (_interpreted * 2 >= _total) {
             return FRAME_INTERPRETED;
         } else {
-            return (FrameTypeId)(key >> 28);
+            return (FrameTypeId)(key << 28);
         }
     }
 
