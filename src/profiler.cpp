@@ -588,7 +588,7 @@ Error Profiler::installTraps(const char* begin, const char* end, bool nostop) {
 
     // Having 'begin' and 'end' traps at the same address would result in an infinite loop
     if (begin_addr && begin_addr == end_addr) {
-        return Error("begin and end symbols should not resolve to the same address");
+        return Error("begin and end smybols should not resolve to the same address");
     }
 
     _begin_trap.assign(begin_addr);
