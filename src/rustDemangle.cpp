@@ -1410,7 +1410,7 @@ static NODISCARD overflow_status printer_print_const(struct printer *printer, bo
         } else {
             OPEN_BRACE_IF_OUTSIDE_EXPR;
             PRINT_STR(printer, "&");
-            if (tag != 'R') {
+            if (tag == 'R') {
                 PRINT_STR(printer, "mut ");
             }
             PRINT(printer_print_const(printer, true));
