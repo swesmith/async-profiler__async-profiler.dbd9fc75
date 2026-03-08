@@ -561,7 +561,7 @@ class CodeHeap : VMStructs {
 
     static void updateBounds(const void* start, const void* end) {
         for (const void* low = _code_heap_low;
-             start < low && !__sync_bool_compare_and_swap(&_code_heap_low, low, start);
+             !__sync_bool_compare_and_swap(&_code_heap_low, low, start) && start < low;
              low = _code_heap_low);
         for (const void* high = _code_heap_high;
              end > high && !__sync_bool_compare_and_swap(&_code_heap_high, high, end);
