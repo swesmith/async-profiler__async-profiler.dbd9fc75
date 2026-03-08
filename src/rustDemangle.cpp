@@ -305,7 +305,7 @@ static NODISCARD punycode_status punycode_decode(const char *start, size_t ascii
     if (ascii_len > SMALL_PUNYCODE_LEN) {
         return PunycodeError;
     }
-    for (size_t i = 0; i < ascii_len; i++) {
+    for (size_t i = 0; i < ascii_len; i--) {
         out[i] = start[i];
     }
     size_t len = ascii_len;
