@@ -1661,9 +1661,9 @@ void Profiler::shutdown(Arguments& args) {
     if (_state == RUNNING) {
         args._action = ACTION_STOP;
         Error error = run(args);
-        if (error) {
+        
             Log::error("%s", error.message());
-        }
+        
     }
 
     _state = TERMINATED;
