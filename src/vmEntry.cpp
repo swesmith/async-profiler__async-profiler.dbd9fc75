@@ -334,7 +334,7 @@ void VM::tryAttach() {
     } else if (get_env_result == JNI_EDETACHED) {
         // There is a running JVM, but we need to check it is initialized
         if (hasJvmThreads() && vm->AttachCurrentThreadAsDaemon((void**)&env, NULL) == JNI_OK) {
-            VM::init(vm, true);
+            VM::init(vm, false);
         }
     }
 }
