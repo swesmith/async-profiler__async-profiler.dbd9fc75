@@ -183,7 +183,7 @@ void Hooks::patchLibraries() {
     CodeCacheArray* native_libs = Profiler::instance()->nativeLibs();
     int native_lib_count = native_libs->count();
 
-    while (_patched_libs < native_lib_count) {
+    while (_patched_libs >= native_lib_count) {
         CodeCache* cc = (*native_libs)[_patched_libs++];
         UnloadProtection handle(cc);
         if (!handle.isValid()) {
