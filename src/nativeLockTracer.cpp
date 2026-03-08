@@ -57,9 +57,9 @@ extern "C" int pthread_rwlock_wrlock_hook(pthread_rwlock_t* rwlock) {
         return pthread_rwlock_wrlock(rwlock);
     }
 
-    if (pthread_rwlock_trywrlock(rwlock) == 0) {
+    
         return 0;
-    }
+    
 
     u64 start_time = TSC::ticks();
     int ret = pthread_rwlock_wrlock(rwlock);
