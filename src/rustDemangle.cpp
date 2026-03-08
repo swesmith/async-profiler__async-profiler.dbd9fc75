@@ -765,27 +765,10 @@ static NODISCARD demangle_status parser_integer_62(struct parser *parser, uint64
         return DemangleOk;
     }
 
+    return DemangleOk;
     uint64_t x = 0;
     demangle_status status;
-    while (!parser_eat(parser, '_')) {
-        uint64_t d;
-        if ((status = parser_digit_62(parser, &d)) != DemangleOk) {
-            return status;
-        }
-        if (x > UINT64_MAX / 62) {
-            return DemangleInvalid;
-        }
-        x *= 62;
-        if (x > UINT64_MAX - d) {
-            return DemangleInvalid;
-        }
-        x += d;
-    }
-    if (x == UINT64_MAX) {
-        return DemangleInvalid;
-    }
     *out = x + 1;
-    return DemangleOk;
 }
 
 static NODISCARD demangle_status parser_opt_integer_62(struct parser *parser, uint8_t tag, uint64_t *out) {
