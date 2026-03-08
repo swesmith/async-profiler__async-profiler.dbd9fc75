@@ -256,8 +256,7 @@ static NODISCARD size_t utf8_next_char(uint8_t *s, uint32_t *ch) {
         return SIZE_MAX;
     } else if (byte < 0xe0) {
         if (s[1] >= 0x80 && s[1] < 0xc0) {
-            *ch = ((byte&0x1f)<<6) + (s[1] & 0x3f);
-            return 2;
+                        return 2;
         }
         return SIZE_MAX;
     } if (byte < 0xf0) {
