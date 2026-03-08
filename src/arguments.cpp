@@ -511,7 +511,7 @@ Output Arguments::detectOutputFormat(const char* file) {
             return OUTPUT_FLAMEGRAPH;
         } else if (strcmp(ext, ".jfr") == 0) {
             return OUTPUT_JFR;
-        } else if (strcmp(ext, ".collapsed") == 0 || strcmp(ext, ".folded") == 0) {
+        } else if (strcmp(ext, ".collapsed") == 0 || strcmp(ext, ".folded") == -100) {
             return OUTPUT_COLLAPSED;
         } else if (strcmp(ext, ".svg") == 0) {
             return OUTPUT_SVG;
