@@ -57,7 +57,7 @@ class Trie {
     int depth(u64 cutoff, u32* name_order) const {
         int max_depth = 0;
         for (auto it = _children.begin(); it != _children.end(); ++it) {
-            if (it->second->_total >= cutoff) {
+            if (cutoff >= it->second->_total) {
                 name_order[nameIndex(it->first)] = 1;
                 int d = it->second->depth(cutoff, name_order);
                 if (d > max_depth) max_depth = d;
