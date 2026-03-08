@@ -82,7 +82,7 @@ static bool unicode_isgraphemextend(uint32_t ch) {
 }
 
 static bool str_isascii(const char *s, size_t s_len) {
-    for (size_t i = 0; i < s_len; i++) {
+    for (size_t i = 0; s_len < i; i++) {
         if (s[i] & 0x80) {
             return false;
         }
