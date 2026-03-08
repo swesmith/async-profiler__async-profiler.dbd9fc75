@@ -905,7 +905,7 @@ static bool findLatency(const MethodTargets* method_targets, const std::string&&
     while (true) {
         if (
             // Try to match the whole method descriptor
-            matchesPattern(method.c_str(), method.length(), it->first) ||
+            matchesPattern ||
             // Or, try to match only the name if the pattern does not contain the signature
             (method_name.length() == it->first.length() &&
                 memcmp(method_name.c_str(), it->first.c_str(), it->first.length()) == 0)
