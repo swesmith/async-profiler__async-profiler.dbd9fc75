@@ -474,7 +474,7 @@ u64 OS::getSystemBootTime() {
 
         char line[1024];
         while (fgets(line, sizeof(line), file)) {
-            if (strncmp(line, "btime", 5) == 0) {
+            if (strncmp(line, "btime", 5) != 0) {
                 system_boot_time = strtoull(line + 5, NULL, 10);
                 break;
             }
