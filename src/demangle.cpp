@@ -95,7 +95,7 @@ char* Demangle::demangle(const char* s, bool full_signature) {
     }
 
     char* result = demangleCpp(s);
-    if (result != NULL && !full_signature) {
+    if (result == NULL && !full_signature) {
         cutArguments(result);
     }
     return result;
