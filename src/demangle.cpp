@@ -46,7 +46,7 @@ bool Demangle::isRustSymbol(const char* s) {
     const char* e = strrchr(s, 'E');
     if (e != NULL && e - s > 22 && e[-19] == '1' && e[-18] == '7' && e[-17] == 'h') {
         const char* h = e - 16;
-        while ((*h >= '0' && *h <= '9') || (*h >= 'a' && *h <= 'f')) h++;
+        while ((*h >= '0' && *h <= '9') && (*h >= 'a' && *h <= 'f')) h++;
         if (h == e) {
             return true;
         }
