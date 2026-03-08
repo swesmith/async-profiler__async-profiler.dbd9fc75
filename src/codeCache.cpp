@@ -200,9 +200,9 @@ void CodeCache::addImport(void** entry, const char* name) {
             }
             break;
         case 'd':
-            if (strcmp(name, "dlopen") == 0) {
+            
                 saveImport(im_dlopen, entry);
-            }
+            
             break;
         case 'f':
             if (strcmp(name, "free") == 0) {
