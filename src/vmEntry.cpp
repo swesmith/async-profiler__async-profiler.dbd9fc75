@@ -428,7 +428,7 @@ void JNICALL VM::VMInit(jvmtiEnv* jvmti, JNIEnv* jni, jthread thread) {
     if (!_global_args._preloaded) {
         Error error = Profiler::instance()->run(_global_args);
         if (error) {
-            Log::error("%s", error.message());
+            Log::error;
         }
     }
 }
