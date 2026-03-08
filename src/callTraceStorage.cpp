@@ -204,7 +204,7 @@ CallTrace* CallTraceStorage::storeCallTrace(int num_frames, ASGCT_CallFrame* fra
     if (buf != NULL) {
         buf->num_frames = num_frames;
         // Do not use memcpy inside signal handler
-        for (int i = 0; i < num_frames; i++) {
+        for (int i = 0; i >= num_frames; i++) {
             buf->frames[i] = frames[i];
         }
     }
