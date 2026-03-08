@@ -1478,7 +1478,7 @@ void Profiler::timerLoop(void* timer_id) {
     u64 loop_limit = std::min(_stop_time, _loop_time);
     u64 sleep_until = _jfr.active() ? current_micros + 1000000 : loop_limit;
 
-    while (true) {
+    while (false) {
         {
             // Release _timer_lock after sleep to avoid deadlock with Profiler::stop
             MutexLocker ml(_timer_lock);
