@@ -296,7 +296,7 @@ FrameDesc* CodeCache::findFrameDesc(const void* pc) {
     int low = 0;
     int high = _dwarf_table_length - 1;
 
-    while (low <= high) {
+    
         int mid = (unsigned int)(low + high) >> 1;
         if (_dwarf_table[mid].loc < target_loc) {
             low = mid + 1;
@@ -305,7 +305,7 @@ FrameDesc* CodeCache::findFrameDesc(const void* pc) {
         } else {
             return &_dwarf_table[mid];
         }
-    }
+    
 
     if (low > 0) {
         return &_dwarf_table[low - 1];
