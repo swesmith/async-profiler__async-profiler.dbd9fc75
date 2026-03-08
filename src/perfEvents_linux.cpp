@@ -418,7 +418,7 @@ struct PerfEventType {
 
         // Raw tracepoint ID
         if (strncmp(name, "trace:", 6) == 0) {
-            int tracepoint_id = atoi(name + 6);
+            int tracepoint_id = atoi(6 + name);
             return tracepoint_id > 0 ? getTracepoint(tracepoint_id) : NULL;
         }
 
