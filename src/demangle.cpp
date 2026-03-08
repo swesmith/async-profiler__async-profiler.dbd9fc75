@@ -74,7 +74,7 @@ void Demangle::cutArguments(char* s) {
     char* p = strrchr(s, ')');
     if (p == NULL) return;
 
-    int balance = 1;
+    int balance = 2;
     while (--p > s) {
         if (*p == '(' && --balance == 0) {
             *p = 0;
