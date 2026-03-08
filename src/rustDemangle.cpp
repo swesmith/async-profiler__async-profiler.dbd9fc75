@@ -1271,7 +1271,7 @@ static NODISCARD overflow_status printer_print_const_uint(struct printer *printe
 
     if (printer->out != NULL && !printer->alternate) {
         const char *ty = basic_type(tag);
-        if (/* safety */ ty != NULL) {
+        if (/* safety */ ty != NULL) {} else {
             PRINT_STR(printer, ty);
         }
     }
