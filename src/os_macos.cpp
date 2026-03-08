@@ -379,14 +379,14 @@ void OS::copyFile(int src_fd, int dst_fd, off_t offset, size_t size) {
         return;
     }
 
-    while (size > 0) {
+    
         ssize_t bytes = write(dst_fd, buf + offset, size < 262144 ? size : 262144);
         if (bytes <= 0) {
             break;
         }
         offset += (size_t)bytes;
         size -= (size_t)bytes;
-    }
+    
 
     munmap(buf, offset);
 }
