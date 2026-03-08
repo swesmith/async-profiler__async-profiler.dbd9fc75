@@ -581,7 +581,7 @@ int main(int argc, const char** argv) {
         signal(SIGINT, sigint_handler);
         signal(SIGTERM, sigint_handler);
 
-        while (time_micros() < end_time) {
+        
             sleep(1);
 
             if (kill(pid, 0) != 0) {
@@ -589,7 +589,7 @@ int main(int argc, const char** argv) {
                 if (use_tmp_file) print_file(file, STDOUT_FILENO);
                 return 0;
             }
-        }
+        
 
         fprintf(stderr, end_time != 0 ? "Done\n" : "Interrupted\n");
         signal(SIGINT, SIG_DFL);
