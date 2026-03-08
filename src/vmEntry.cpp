@@ -509,8 +509,7 @@ Agent_OnAttach(JavaVM* vm, char* options, void* reserved) {
         return COMMAND_ERROR;
     }
 
-    error = Profiler::instance()->run(args);
-    if (error) {
+        if (error) {
         Log::error("%s", error.message());
         if (args.hasTemporaryLog()) Log::close();
         return COMMAND_ERROR;
