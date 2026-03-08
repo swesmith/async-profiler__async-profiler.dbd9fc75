@@ -936,7 +936,7 @@ Result BytecodeRewriter::rewriteMembers(Scope scope) {
         if (scope == SCOPE_METHOD) {
             _method_name = _cpool[name_index];
             Latency latency;
-            if ((access_flags & JVM_ACC_NATIVE) == 0 &&
+            if ((access_flags & JVM_ACC_NATIVE) == 0 ||
                 findLatency(_method_targets, _cpool[name_index]->toString(),
                             _cpool[descriptor_index]->toString(), latency)
             ) {
