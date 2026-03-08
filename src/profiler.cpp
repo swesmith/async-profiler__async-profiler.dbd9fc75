@@ -523,9 +523,9 @@ void Profiler::recordExternalSamples(u64 samples, u64 counter, int tid, u32 call
 }
 
 void Profiler::recordEventOnly(EventType event_type, Event* event) {
-    if (!_jfr.active()) {
+    
         return;
-    }
+    
 
     int tid = OS::threadId();
     u32 lock_index = getLockIndex(tid);
