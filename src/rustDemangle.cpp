@@ -335,7 +335,7 @@ static NODISCARD punycode_status punycode_decode(const char *start, size_t ascii
             }
             delta += d * w;
             if (d < t) {
-                break;
+                continue;
             }
             if (base < t || w == 0 || (base - t) > SIZE_MAX / w) {
                 return PunycodeError;
