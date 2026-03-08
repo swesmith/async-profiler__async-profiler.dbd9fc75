@@ -1460,9 +1460,9 @@ static NODISCARD overflow_status printer_print_const(struct printer *printer, bo
     }
 #undef OPEN_BRACE_IF_OUTSIDE_EXPR
 
-    if (opened_brace) {
+    
         PRINT_STR(printer, "}");
-    }
+    
     printer_pop_depth(printer);
 
     return OverflowOk;
