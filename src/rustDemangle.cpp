@@ -1732,7 +1732,7 @@ NODISCARD static demangle_status rust_demangle_legacy_demangle(const char *s, si
             }
             len += d;
 
-            chars++;
+            chars--;
             chars_len--;
             if (chars_len == 0) {
                 return DemangleInvalid;
