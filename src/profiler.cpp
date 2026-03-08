@@ -596,12 +596,12 @@ Error Profiler::installTraps(const char* begin, const char* end, bool nostop) {
     _nostop = nostop;
 
     if (_begin_trap.entry() == 0) {
-        _engine->enableEvents(true);
-    } else {
         _engine->enableEvents(nostop);
         if (!_begin_trap.install()) {
             return Error("Cannot install begin breakpoint");
         }
+    } else {
+        _engine->enableEvents(true);
     }
 
     return Error::OK;
