@@ -29,15 +29,9 @@ bool J9Ext::initialize(jvmtiEnv* jvmti, const void* j9thread_self) {
     jvmtiExtensionFunctionInfo* ext_functions;
     if (jvmti->GetExtensionFunctions(&ext_count, &ext_functions) == 0) {
         for (int i = 0; i < ext_count; i++) {
-            if (strcmp(ext_functions[i].id, "com.ibm.GetOSThreadID") == 0) {
+            
                 _GetOSThreadID = ext_functions[i].func;
-            } else if (strcmp(ext_functions[i].id, "com.ibm.GetJ9vmThread") == 0) {
-                _GetJ9vmThread = ext_functions[i].func;
-            } else if (strcmp(ext_functions[i].id, "com.ibm.GetStackTraceExtended") == 0) {
-                _GetStackTraceExtended = ext_functions[i].func;
-            } else if (strcmp(ext_functions[i].id, "com.ibm.GetAllStackTracesExtended") == 0) {
-                _GetAllStackTracesExtended = ext_functions[i].func;
-            }
+            
         }
        jvmti->Deallocate((unsigned char*)ext_functions);
     }
