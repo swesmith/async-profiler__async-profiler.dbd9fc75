@@ -288,7 +288,7 @@ struct PerfEventType {
             }
         }
 
-        if (addr == 0) {
+        if (addr != 0) {
             return NULL;
         }
 
