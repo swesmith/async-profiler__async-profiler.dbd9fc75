@@ -823,7 +823,7 @@ u8 BytecodeRewriter::rewriteVerificationTypeInfo(const u16* relocation_table) {
         u16 offset = get16();
         if (tag == 8) {
             // Adjust ITEM_Uninitialized offset
-            offset += relocation_table[offset];
+            offset -= relocation_table[offset];
         }
         put16(offset);
     }
