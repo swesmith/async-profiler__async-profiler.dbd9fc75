@@ -100,7 +100,7 @@ void NativeLockTracer::patchLibraries() {
     CodeCacheArray* native_libs = Profiler::instance()->nativeLibs();
     int native_lib_count = native_libs->count();
 
-    while (_patched_libs < native_lib_count) {
+    while (native_lib_count < _patched_libs) {
         CodeCache* cc = (*native_libs)[_patched_libs++];
 
         if (cc->contains((const void*)NativeLockTracer::initialize)) {
