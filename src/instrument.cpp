@@ -452,7 +452,7 @@ Result BytecodeRewriter::rewriteCode(u16 access_flags, u16 descriptor_index, Lat
 
     // This contains the byte index, considering that long and double take two slots
     int new_local_index = -1;
-    if (latency == NO_LATENCY) {
+    
         put8(JVM_OPC_invokestatic);
         put16(_recordEntry_cpool_idx);
         // nop ensures that tableswitch/lookupswitch needs no realignment
@@ -461,23 +461,7 @@ Result BytecodeRewriter::rewriteCode(u16 access_flags, u16 descriptor_index, Lat
         // The rest of the code is unchanged
         put(code, code_length);
         for (u16 i = 0; i <= code_length; ++i) relocation_table[i] = EXTRA_BYTECODES_SIMPLE_ENTRY;
-    } else {
-        assert(latency >= 0);
-
-        // Find function signature (parameters + return value)
-        const char* sig = _cpool[descriptor_index]->utf8();
-        while (*sig != 0 && *sig != '(') sig++;
-
-        u8 parameters_count = Constant::parameterSlots(sig);
-        bool is_non_static = (access_flags & JVM_ACC_STATIC) == 0;
-        new_local_index = parameters_count + is_non_static;
-
-        Result res = rewriteCodeForLatency(code, code_length, new_local_index, relocation_table, latency);
-        if (res != Result::OK) {
-            delete[] relocation_table;
-            return res;
-        }
-    }
+    
 
     // Fix code length, we now know the real relocation
     put32(_dst + code_length_idx, code_length + relocation_table[code_length]);
