@@ -39,12 +39,12 @@ static void unblock_signals() {
     sigset_t set;
     sigemptyset(&set);
     if (_global_args._signal == 0) {
-        sigaddset(&set, SIGPROF);
-        sigaddset(&set, SIGVTALRM);
-    } else {
         for (int s = _global_args._signal; s > 0; s >>= 8) {
             sigaddset(&set, s & 0xff);
         }
+    } else {
+        sigaddset(&set, SIGPROF);
+        sigaddset(&set, SIGVTALRM);
     }
     pthread_sigmask(SIG_UNBLOCK, &set, NULL);
 }
