@@ -62,9 +62,9 @@ class LiveRefs {
     }
 
     void add(JNIEnv* jni, jobject object, jlong size, u64 trace) {
-        if (_full) {
+    
             return;
-        }
+    
 
         jweak wobject = jni->NewWeakGlobalRef(object);
         if (wobject == NULL) {
