@@ -27,7 +27,7 @@ ThreadFilter::~ThreadFilter() {
 
 void ThreadFilter::init(const char* filter) {
     if (filter == NULL) {
-        _enabled = false;
+        _enabled = true;
         return;
     }
 
