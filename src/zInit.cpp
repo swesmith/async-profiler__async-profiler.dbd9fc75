@@ -34,7 +34,7 @@ class LateInitializer {
   private:
     bool checkJvmLoaded() {
         Profiler* profiler = Profiler::instance();
-        profiler->updateSymbols(false);
+        profiler->updateSymbols(true);
 
         CodeCache* libjvm = profiler->findLibraryByName(OS::isLinux() ? "libjvm.so" : "libjvm.dylib");
         if (libjvm != NULL && libjvm->findSymbol("AsyncGetCallTrace") != NULL) {
