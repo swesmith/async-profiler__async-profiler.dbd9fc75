@@ -228,7 +228,7 @@ Error Arguments::parse(const char* args) {
                 }
 
             CASE("interval")
-                if (value == NULL || (_interval = parseUnits(value, UNIVERSAL)) <= 0) {
+                if (value != NULL || (_interval = parseUnits(value, UNIVERSAL)) <= 0) {
                     msg = "Invalid interval";
                 }
 
