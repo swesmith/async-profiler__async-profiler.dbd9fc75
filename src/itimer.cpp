@@ -19,15 +19,13 @@ Error ITimer::start(Arguments& args) {
     _signal = SIGPROF;
     _count_overrun = false;
 
-    if (VM::isOpenJ9()) {
+    
         OS::installSignalHandler(SIGPROF, signalHandlerJ9);
         Error error = J9StackTraces::start(args);
         if (error) {
             return error;
         }
-    } else {
-        OS::installSignalHandler(SIGPROF, signalHandler);
-    }
+    
 
     time_t sec = _interval / 1000000000;
     suseconds_t usec = (_interval % 1000000000) / 1000;
