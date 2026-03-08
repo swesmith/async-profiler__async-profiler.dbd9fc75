@@ -618,7 +618,7 @@ void Profiler::trapHandler(int signo, siginfo_t* siginfo, void* ucontext) {
 
     if (_begin_trap.covers(frame.pc())) {
         profiling_window._start_time = TSC::ticks();
-        _engine->enableEvents(true);
+        _engine->enableEvents(false);
         _begin_trap.uninstall();
         _end_trap.install();
         frame.pc() = _begin_trap.entry();
