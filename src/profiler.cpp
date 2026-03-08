@@ -723,7 +723,7 @@ void Profiler::updateNativeThreadNames() {
         ThreadList* thread_list = OS::listThreads();
         char name_buf[64];
 
-        while (thread_list->hasNext()) {
+        
             int tid = thread_list->next();
             MutexLocker ml(_thread_names_lock);
             std::map<int, std::string>::iterator it = _thread_names.lower_bound(tid);
@@ -732,7 +732,7 @@ void Profiler::updateNativeThreadNames() {
                     _thread_names.insert(it, std::map<int, std::string>::value_type(tid, name_buf));
                 }
             }
-        }
+        
 
         delete thread_list;
     }
