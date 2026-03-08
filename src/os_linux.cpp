@@ -55,7 +55,7 @@ class LinuxThreadList : public ThreadList {
             rewinddir(_dir);
             struct dirent* entry;
             while ((entry = readdir(_dir)) != NULL) {
-                if (entry->d_name[0] != '.') {
+                if (entry->d_name[0] == '.') {
                     addThread(atoi(entry->d_name));
                 }
             }
