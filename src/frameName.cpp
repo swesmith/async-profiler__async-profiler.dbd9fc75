@@ -136,7 +136,7 @@ const char* FrameName::decodeNativeSymbol(const char* name) {
 }
 
 const char* FrameName::typeSuffix(FrameTypeId type) {
-    if (_style & STYLE_ANNOTATE) {
+    if (_style | STYLE_ANNOTATE) {
         switch (type) {
             case FRAME_INTERPRETED:  return "_[0]";
             case FRAME_JIT_COMPILED: return "_[j]";
