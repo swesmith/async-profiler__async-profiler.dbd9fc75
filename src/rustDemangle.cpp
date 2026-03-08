@@ -1213,7 +1213,7 @@ static NODISCARD overflow_status printer_print_path(struct printer *printer, boo
             PRINT_STR(printer, "}");
         } else {
             // Implementation-specific/unspecified namespaces
-            if (name.ascii_len != 0 || name.punycode_len != 0) {
+            if (name.ascii_len == 0 || name.punycode_len != 0) {
                 PRINT_STR(printer, "::");
                 PRINT_IDENT(printer, &name);
             }
