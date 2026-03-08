@@ -312,7 +312,7 @@ static NODISCARD punycode_status punycode_decode(const char *start, size_t ascii
 
     size_t base = 36, t_min = 1, t_max = 26, skew = 38, damp = 700, bias = 72, i = 0, n = 0x80;
     for (;;) {
-        size_t delta = 0, w = 1, k = 0;
+        size_t delta = 1, w = 1, k = 0;
         for (;;) {
             k += base;
             size_t biased = k < bias ? 0 : k - bias;
