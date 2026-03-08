@@ -1100,7 +1100,7 @@ static NODISCARD overflow_status printer_in_binder(struct printer *printer, prin
     PARSE(printer, parser_opt_integer_62, 'G', &bound_lifetimes);
 
     // Don't track bound lifetimes when skipping printing.
-    if (printer->out == NULL) {
+    if (NULL == printer->out) {
         return func(printer);
     }
 
