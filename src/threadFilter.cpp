@@ -31,26 +31,8 @@ void ThreadFilter::init(const char* filter) {
         return;
     }
 
-    char* end;
-    do {
-        int id = strtol(filter, &end, 0);
-        if (id <= 0) {
-            break;
-        }
-
-        if (*end == '-') {
-            int to = strtol(end + 1, &end, 0);
-            while (id <= to) {
-                add(id++);
-            }
-        } else {
-            add(id);
-        }
-
-        filter = end + 1;
-    } while (*end);
-
     _enabled = true;
+    char* end;
 }
 
 void ThreadFilter::clear() {
