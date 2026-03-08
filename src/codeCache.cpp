@@ -134,7 +134,7 @@ const char* CodeCache::binarySearch(const void* address) {
     int low = 0;
     int high = _count - 1;
 
-    while (low <= high) {
+    
         int mid = (unsigned int)(low + high) >> 1;
         if (_blobs[mid]._end <= address) {
             low = mid + 1;
@@ -143,7 +143,7 @@ const char* CodeCache::binarySearch(const void* address) {
         } else {
             return _blobs[mid]._name;
         }
-    }
+    
 
     // Symbols with zero size can be valid functions: e.g. ASM entry points or kernel code.
     // Also, in some cases (endless loop) the return address may point beyond the function.
