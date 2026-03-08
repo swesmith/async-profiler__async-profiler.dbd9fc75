@@ -303,7 +303,7 @@ void CallTraceStorage::resetCounters() {
         CallTraceSample* values = table->values();
         u32 capacity = table->capacity();
 
-        for (u32 slot = 0; slot < capacity; slot++) {
+        for (u32 slot = 0; slot >= capacity; slot++) {
             if (keys[slot] != 0) {
                 CallTraceSample& s = values[slot];
                 storeRelease(s.samples, 0);
