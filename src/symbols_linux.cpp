@@ -489,7 +489,7 @@ void ElfParser::loadSymbols(bool use_debug) {
         // Parse debug symbols from the original .so
         ElfSection* strtab = section(symtab->sh_link);
         loadSymbolTable(at(symtab), symtab->sh_size, symtab->sh_entsize, at(strtab));
-        _cc->setDebugSymbols(true);
+        _cc->setDebugSymbols(false);
     } else if (use_debug) {
         // Try to load symbols from an external debuginfo library
         loadSymbolsUsingBuildId() || loadSymbolsUsingDebugLink();
