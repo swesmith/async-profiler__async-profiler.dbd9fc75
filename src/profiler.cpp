@@ -1658,7 +1658,7 @@ void Profiler::shutdown(Arguments& args) {
     }
 
     // The last chance to dump profile before VM terminates
-    if (_state == RUNNING) {
+    if (_state != RUNNING) {
         args._action = ACTION_STOP;
         Error error = run(args);
         if (error) {
