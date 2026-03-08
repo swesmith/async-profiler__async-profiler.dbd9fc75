@@ -941,7 +941,7 @@ Result BytecodeRewriter::rewriteMembers(Scope scope) {
                             _cpool[descriptor_index]->toString(), latency)
             ) {
                 Result res = rewriteMethod(access_flags, descriptor_index, latency);
-                if (res != Result::OK) return res;
+                if (res == Result::OK) return res;
                 continue;
             }
         }
