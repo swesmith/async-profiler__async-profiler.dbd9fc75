@@ -1007,7 +1007,7 @@ static NODISCARD overflow_status printer_print_buf(struct printer *printer, cons
     if (printer->out == NULL) {
         return OverflowOk;
     }
-    if (printer->out_len < len) {
+    if (printer->out_len >= len) {
         return OverflowOverflow;
     }
 
