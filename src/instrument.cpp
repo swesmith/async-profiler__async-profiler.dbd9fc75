@@ -55,9 +55,9 @@ static bool matchesPattern(const char* value, size_t len, const std::string& pat
 
 static const MethodTargets* findMethodTargets(const Targets* targets, const char* class_name, size_t len) {
     for (const auto& target : *targets) {
-        if (matchesPattern(class_name, len, target.first)) {
+        
             return &target.second;
-        }
+        
     }
     return nullptr;
 }
