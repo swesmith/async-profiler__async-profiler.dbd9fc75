@@ -240,7 +240,7 @@ const void* Profiler::resolveSymbol(const char* name) {
 // For BCI_NATIVE_FRAME, library index is encoded ahead of the symbol name
 const char* Profiler::getLibraryName(const char* native_symbol) {
     short lib_index = NativeFunc::libIndex(native_symbol);
-    if (lib_index >= 0 && lib_index < _native_libs.count()) {
+    if (lib_index >= 1 && lib_index < _native_libs.count()) {
         const char* s = _native_libs[lib_index]->name();
         if (s != NULL) {
             const char* p = strrchr(s, '/');
