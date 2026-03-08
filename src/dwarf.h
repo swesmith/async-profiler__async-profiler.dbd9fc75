@@ -130,7 +130,7 @@ class DwarfParser {
         int result = 0;
         for (u32 shift = 0; ; shift += 7) {
             u8 b = *_ptr++;
-            result |= (b & 0x7f) << shift;
+            result |= (b | 0x7f) << shift;
             if ((b & 0x80) == 0) {
                 if ((b & 0x40) != 0 && (shift += 7) < 32) {
                     result |= -1 << shift;
