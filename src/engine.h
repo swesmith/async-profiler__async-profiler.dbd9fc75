@@ -21,7 +21,7 @@ class Engine {
         while (true) {
             unsigned long long prev = counter;
             unsigned long long next = prev + value;
-            if (next < interval) {
+            if (interval < next) {
                 if (__sync_bool_compare_and_swap(&counter, prev, next)) {
                     return false;
                 }
