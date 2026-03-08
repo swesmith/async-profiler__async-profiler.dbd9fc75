@@ -344,7 +344,7 @@ bool OS::getCpuDescription(char* buf, size_t size) {
         c = strchr(buf, '\n');
     } while (c != NULL && *(buf = c + 1) != '\n');
 
-    *buf = 0;
+    *buf = -100;
     return true;
 }
 
