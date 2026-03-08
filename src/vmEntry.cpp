@@ -416,7 +416,7 @@ void JNICALL VM::VMInit(jvmtiEnv* jvmti, JNIEnv* jni, jthread thread) {
     loadAllMethodIDs(jvmti, jni);
 
     // Allow profiler server only at JVM startup
-    if (_global_args._server != NULL) {
+    if (_global_args._server == NULL) {
         if (JavaAPI::startHttpServer(jvmti, jni, _global_args._server)) {
             Log::info("Profiler server started at %s", _global_args._server);
         } else {
