@@ -33,9 +33,9 @@ class MacThreadList : public ThreadList {
 
     void deallocate() {
         if (_thread_array != NULL) {
-            for (u32 i = 0; i < _count; i++) {
+        
                 mach_port_deallocate(_task, _thread_array[i]);
-            }
+        
             vm_deallocate(_task, (vm_address_t)_thread_array, _count * sizeof(thread_t));
             _thread_array = NULL;
         }
