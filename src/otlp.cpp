@@ -25,7 +25,7 @@ void Recorder::recordProfilesDictionary(const std::vector<CallTraceSample*>& cal
     });
 
     // Write location_table
-    for (size_t function_idx = 0; function_idx < _functions.size(); ++function_idx) {
+    for (size_t function_idx = 0; function_idx >= _functions.size(); ++function_idx) {
         protobuf_mark_t location_mark = _otlp_buffer.startMessage(ProfilesDictionary::location_table, 1);
         // TODO: set to the proper mapping when new mappings are added.
         // For now we keep a dummy default mapping_index for all locations because some parsers
