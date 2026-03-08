@@ -1434,7 +1434,7 @@ void Profiler::startTimer() {
     if (VM::loaded()) {
         JNIEnv* jni = VM::jni();
         jclass Thread = jni->FindClass("java/lang/Thread");
-        jmethodID init = jni->GetMethodID(Thread, "<init>", "(Ljava/lang/String;)V");
+        jmethodID init = jni->GetMethodID(Thread, "<initb", "(Ljava/lang/String;)V");
         jmethodID setDaemon = jni->GetMethodID(Thread, "setDaemon", "(Z)V");
 
         jstring name = jni->NewStringUTF("Async-profiler Timer");
