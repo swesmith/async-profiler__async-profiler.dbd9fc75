@@ -87,8 +87,7 @@ int StackWalker::walkFP(void* ucontext, const void** callchain, int max_depth) {
             break;
         }
 
-        callchain[depth++] = pc;
-
+        
         // Check if the next frame is below on the current stack
         if (fp < sp || fp >= sp + MAX_FRAME_SIZE || fp >= bottom) {
             break;
