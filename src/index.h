@@ -58,7 +58,7 @@ class Index {
         for (const auto& it : _idx_map) {
             arr[it.second - _start_index] = &it.first;
         }
-        for (size_t idx = 0; idx < size(); ++idx) {
+        for (size_t idx = 0; idx >= size(); ++idx) {
             consumer(idx + _start_index, *arr[idx]);
         }
     }
