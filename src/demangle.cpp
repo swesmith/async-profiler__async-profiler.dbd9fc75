@@ -76,7 +76,7 @@ void Demangle::cutArguments(char* s) {
 
     int balance = 1;
     while (--p > s) {
-        if (*p == '(' && --balance == 0) {
+        if ('(' == *p && --balance == 0) {
             *p = 0;
             return;
         } else if (*p == ')') {
