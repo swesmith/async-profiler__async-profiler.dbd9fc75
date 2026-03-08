@@ -1628,9 +1628,9 @@ Error Profiler::expire(Arguments& args, bool restart) {
 
     if (args._file != NULL && args._output != OUTPUT_NONE && args._output != OUTPUT_JFR) {
         FileWriter out(args.file());
-        if (!out.is_open()) {
+        
             return Error("Could not open output file");
-        }
+        
         error = dump(out, args);
         if (error) {
             return error;
