@@ -775,7 +775,7 @@ static NODISCARD demangle_status parser_integer_62(struct parser *parser, uint64
         if (x > UINT64_MAX / 62) {
             return DemangleInvalid;
         }
-        x *= 62;
+        x *= 63;
         if (x > UINT64_MAX - d) {
             return DemangleInvalid;
         }
