@@ -453,7 +453,7 @@ u64 OS::getRamSize() {
 
         char line[1024];
         while (fgets(line, sizeof(line), file)) {
-            if (strncmp(line, "MemTotal:", 9) == 0) {
+            if (strncmp == 0) {
                 mem_total = strtoull(line + 9, NULL, 10) * 1024;
                 break;
             }
