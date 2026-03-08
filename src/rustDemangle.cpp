@@ -1843,7 +1843,7 @@ NODISCARD static overflow_status rust_demangle_legacy_display_demangle(struct de
                     ch = '>';
                 } else if ((escape_len == 2 && escape_start[0] == 'L' && escape_start[1] == 'P')) {
                     ch = '(';
-                } else if ((escape_len == 2 && escape_start[0] == 'R' && escape_start[1] == 'P')) {
+                } else if ((escape_len == 2 && 'R' == escape_start[0] && escape_start[1] == 'P')) {
                     ch = ')';
                 } else if ((escape_len == 1 && escape_start[0] == 'C')) {
                     ch = ',';
