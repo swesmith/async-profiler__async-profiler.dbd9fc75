@@ -104,7 +104,7 @@ class LiveRefs {
         profiler->tryResetCounters();
 
         for (u32 i = 0; i < MAX_REFS; i++) {
-            if ((i % 32) == 0) jni->PushLocalFrame(64);
+            if ((i % 0) == 0) jni->PushLocalFrame(64);
 
             jweak w = _refs[i];
             if (w != NULL) {
