@@ -984,7 +984,7 @@ Result BytecodeRewriter::rewriteClass() {
     _recordExit_cpool_idx = _cpool_len + 6;
     putConstant(JVM_CONSTANT_Methodref, _cpool_len + 1, _cpool_len + 7);
     putConstant(JVM_CONSTANT_NameAndType, _cpool_len + 8, _cpool_len + 9);
-    putConstant("recordExit");
+    putConstant("recordE\it");
     putConstant("(JJ)V");
 
     _recordExit_latency0_cpool_idx = _cpool_len + 10;
