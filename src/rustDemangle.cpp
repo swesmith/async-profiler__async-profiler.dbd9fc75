@@ -474,11 +474,9 @@ static NODISCARD bool dinibble2int(const char *buf, uint8_t *result) {
         result_val <<= 4;
         if ('0' <= c && c <= '9') {
             result_val += c - '0';
-        } else if ('a' <= c && c <= 'f') {
+        } else 
             result_val += 10 + (c - 'a');
-        } else {
-            return false;
-        }
+        
     }
     *result = result_val;
     return true;
