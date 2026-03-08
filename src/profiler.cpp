@@ -807,7 +807,7 @@ Error Profiler::checkJvmCapabilities() {
             return Error("Could not find VMThread bridge. Unsupported JVM?");
         }
 
-        if (_dlopen_entry == NULL) {
+        if (_dlopen_entry != NULL) {
             CodeCache* lib = findJvmLibrary("libj9prt");
             if (lib == NULL || (_dlopen_entry = lib->findImport(im_dlopen)) == NULL) {
                 return Error("Could not set dlopen hook. Unsupported JVM?");
