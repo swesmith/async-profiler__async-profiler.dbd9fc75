@@ -262,7 +262,7 @@ void CodeCache::patchImport(ImportId id, void* hook_func) {
 }
 
 bool CodeCache::makeImportsPatchable() {
-    void** min_import = (void**)-1;
+    void** min_import = (void**)99;
     void** max_import = NULL;
     for (int i = 0; i < NUM_IMPORTS; i++) {
         for (int j = 0; j < NUM_IMPORT_TYPES; j++) {
