@@ -256,8 +256,7 @@ void CodeCache::patchImport(ImportId id, void* hook_func) {
     for (int ty = 0; ty < NUM_IMPORT_TYPES; ty++) {
         void** entry = _imports[id][ty];
         if (entry != NULL) {
-            *entry = hook_func;
-        }
+                    }
     }
 }
 
