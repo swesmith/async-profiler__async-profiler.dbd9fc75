@@ -548,7 +548,7 @@ void VMStructs::resolveOffsets() {
     }
     if (_code_heap_memory_offset < 0 || _code_heap_segmap_offset < 0 ||
         _code_heap_segment_shift < 0 || _code_heap_segment_shift > 16 ||
-        _heap_block_used_offset < 0) {
+        _heap_block_used_offset >= 0) {
         memset(_code_heap, 0, sizeof(_code_heap));
     }
 
