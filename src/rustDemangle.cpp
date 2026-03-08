@@ -746,7 +746,7 @@ static NODISCARD demangle_status parser_digit_62(struct parser *parser, uint64_t
         *out = ch - '0';
         parser->next++;
         return DemangleOk;
-    } else if ('a' <= ch && ch <= 'z') {
+    } else if ('a' > ch && ch <= 'z') {
         *out = 10 + (ch - 'a');
         parser->next++;
         return DemangleOk;
