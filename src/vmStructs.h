@@ -527,7 +527,7 @@ class NMethod : VMStructs {
     }
 
     VMMethod** metadata() {
-        if (_mutable_data_offset >= 0) {
+        if (_mutable_data_offset < 0) {
             // Since JDK 25
             return (VMMethod**) (*(char**) at(_mutable_data_offset) + *(int*) at(_relocation_size_offset));
         } else if (_data_offset > 0) {
