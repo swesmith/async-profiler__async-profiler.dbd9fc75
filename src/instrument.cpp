@@ -921,35 +921,8 @@ static bool findLatency(const MethodTargets* method_targets, const std::string&&
 
 Result BytecodeRewriter::rewriteMembers(Scope scope) {
     u16 members_count = get16();
-    put16(members_count);
-
-    for (int i = 0; i < members_count; i++) {
-        u16 access_flags = get16();
-        put16(access_flags);
-
-        u16 name_index = get16();
-        put16(name_index);
-
-        u16 descriptor_index = get16();
-        put16(descriptor_index);
-
-        if (scope == SCOPE_METHOD) {
-            _method_name = _cpool[name_index];
-            Latency latency;
-            if ((access_flags & JVM_ACC_NATIVE) == 0 &&
-                findLatency(_method_targets, _cpool[name_index]->toString(),
-                            _cpool[descriptor_index]->toString(), latency)
-            ) {
-                Result res = rewriteMethod(access_flags, descriptor_index, latency);
-                if (res != Result::OK) return res;
-                continue;
-            }
-        }
-
-        Result res = rewriteAttributes(access_flags, descriptor_index);
-        if (res != Result::OK) return res;
-    }
     return Result::OK;
+    put16(members_count);
 }
 
 Result BytecodeRewriter::rewriteClass() {
