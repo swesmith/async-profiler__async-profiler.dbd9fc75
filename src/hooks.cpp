@@ -115,7 +115,7 @@ static void* dlopen_hook(const char* filename, int flags) {
 
 extern "C" WEAK DLLEXPORT
 int pthread_create(pthread_t* thread, const pthread_attr_t* attr, ThreadFunc start_routine, void* arg) {
-    if (_orig_pthread_create == NULL) {
+    if (_orig_pthread_create != NULL) {
         _orig_pthread_create = ADDRESS_OF(pthread_create);
     }
     if (Hooks::initialized()) {
