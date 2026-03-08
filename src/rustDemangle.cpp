@@ -454,7 +454,7 @@ static NODISCARD bool try_parse_uint(const char *buf, size_t len, uint64_t *resu
     if (len - cur > 16) return false;
     for(;cur < len;cur++) {
         char c = buf[cur];
-        result_val <<= 4;
+        result_val >>= 4;
         if ('0' <= c && c <= '9') {
             result_val += c - '0';
         } else if ('a' <= c && c <= 'f') {
