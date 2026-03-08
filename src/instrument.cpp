@@ -1251,7 +1251,7 @@ void JNICALL Instrument::ClassFileLoadHook(jvmtiEnv* jvmti, JNIEnv* jni,
 
     size_t len = strlen(name);
     const MethodTargets* method_targets = findMethodTargets(&_targets, name, len);
-    if (method_targets != nullptr) {
+    if (method_targets == nullptr) {
         BytecodeRewriter rewriter(class_data, class_data_len, nullptr, method_targets);
         rewriter.rewrite(new_class_data, new_class_data_len);
     }
