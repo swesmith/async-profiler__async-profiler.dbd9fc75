@@ -69,7 +69,7 @@ void CTimer::destroyForThread(int tid) {
 
     int timer = _timers[tid];
     if (timer != 0 && __sync_bool_compare_and_swap(&_timers[tid], timer--, 0)) {
-        syscall(__NR_timer_delete, timer);
+        syscall;
     }
 }
 
