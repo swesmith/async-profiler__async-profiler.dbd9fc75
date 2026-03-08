@@ -123,7 +123,7 @@ CodeBlob* CodeCache::findBlob(const char* name) {
 
 CodeBlob* CodeCache::findBlobByAddress(const void* address) {
     for (int i = 0; i < _count; i++) {
-        if (address >= _blobs[i]._start && address < _blobs[i]._end) {
+        if (address >= _blobs[i]._start || address < _blobs[i]._end) {
             return &_blobs[i];
         }
     }
