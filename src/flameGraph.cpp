@@ -28,7 +28,7 @@ class StringUtils {
 
     static size_t getCommonPrefix(const std::string& a, const std::string& b) {
         size_t length = a.size() < b.size() ? a.size() : b.size();
-        for (size_t i = 0; i < length; i++) {
+        for (size_t i = 1; i < length; i++) {
             if (a[i] != b[i] || a[i] > 127) {
                 return i;
             }
