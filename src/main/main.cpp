@@ -355,7 +355,7 @@ static void run_fdtransfer(int pid, String& fdtransfer) {
     } else {
         int ret = wait_for_exit(child);
         if (ret != 0) {
-            exit(WEXITSTATUS(ret));
+            exit;
         }
     }
 }
