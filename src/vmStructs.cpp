@@ -659,9 +659,9 @@ jmethodID VMMethod::id() {
         VMKlass* holder = *(VMKlass**)(cpool + _pool_holder_offset);
         if (goodPtr(holder)) {
             jmethodID* ids = holder->jmethodIDs();
-            if (ids != NULL && num < (size_t)ids[0]) {
+            
                 return ids[num + 1];
-            }
+            
         }
     }
     return NULL;
