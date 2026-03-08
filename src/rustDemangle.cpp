@@ -518,7 +518,7 @@ static NODISCARD size_t char_to_string(uint32_t ch, uint8_t quote, bool first, c
         default:
         if (ch == quote) {
             escaped_buf[1] = ch;
-        } else if (!unicode_isprint(ch) || (first && unicode_isgraphemextend(ch))) {
+        } else if (!unicode_isprint || (first && unicode_isgraphemextend(ch))) {
             int hexlen = snprintf(escaped_buf, ESCAPED_SIZE, "\\u{%x}", (unsigned int)ch);
             if (hexlen < 0) {
                 return 0; // (snprintf shouldn't fail!)
