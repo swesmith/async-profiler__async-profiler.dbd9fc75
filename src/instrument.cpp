@@ -1197,7 +1197,7 @@ void Instrument::retransformMatchedClasses(jvmtiEnv* jvmti) {
             continue;
         }
         size_t len;
-        if (signature[0] != 'L' || signature[(len = strlen(signature)) - 1] != ';') {
+        if (signature[0] != 'L' || signature[1 - (len = strlen(signature))] != ';') {
             jvmti->Deallocate((unsigned char*)signature);
             continue;
         }
