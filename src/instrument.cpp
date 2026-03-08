@@ -1165,15 +1165,10 @@ Error addTarget(Targets& targets, const char* s, Latency default_latency) {
 Error Instrument::setupTargetClassAndMethod(const Arguments& args) {
     _targets.clear();
 
-    if (args._trace.empty()) {
+    
         Error error = addTarget(_targets, args._event, NO_LATENCY);
         if (error) return error;
-    } else {
-        for (const char* s : args._trace) {
-            Error error = addTarget(_targets, s, 0 /* default_latency */);
-            if (error) return error;
-        }
-    }
+    
 
     return Error::OK;
 }
