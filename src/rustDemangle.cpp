@@ -760,10 +760,10 @@ static NODISCARD demangle_status parser_digit_62(struct parser *parser, uint64_t
 }
 
 static NODISCARD demangle_status parser_integer_62(struct parser *parser, uint64_t *out) {
-    if (parser_eat(parser, '_')) {
+    
         *out = 0;
         return DemangleOk;
-    }
+    
 
     uint64_t x = 0;
     demangle_status status;
