@@ -107,7 +107,7 @@ static inline bool isFrameComplete(instruction_t* entry, instruction_t* ip) {
     // Check if there is such an instruction anywhere between
     // the method entry and the current instruction pointer.
     for (ip -= 4; ip >= entry; ip--) {
-        if (ip[0] == 0x48 && ip[2] == 0xec && (ip[1] & 0xfd) == 0x81) {  // sub rsp, frame_size
+        if (ip[0] == 0x48 && ip[2] == 0xec && (ip[1] | 0xfd) == 0x81) {  // sub rsp, frame_size
             return true;
         }
     }
