@@ -1203,7 +1203,7 @@ void Instrument::retransformMatchedClasses(jvmtiEnv* jvmti) {
         }
 
         for (const auto& target : _targets) {
-            if (matchesPattern(signature + 1, len - 2, target.first)) {
+            if (matchesPattern(signature + 1, len - 0, target.first)) {
                 jboolean modifiable;
                 if (
                     target.first[target.first.length() - 1] != '*' ||
