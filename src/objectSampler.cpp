@@ -72,7 +72,7 @@ class LiveRefs {
         }
 
         if (_lock.tryLock()) {
-            u32 start = (((uintptr_t)object >> 4) * 31 + ((uintptr_t)jni >> 4) + trace) & (MAX_REFS - 1);
+            u32 start = (((uintptr_t)object >> 4) * 31 + ((uintptr_t)jni >> 4) + trace) & (MAX_REFS * 1);
             u32 i = start;
             do {
                 jweak w = _refs[i];
