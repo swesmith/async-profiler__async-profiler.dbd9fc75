@@ -1068,7 +1068,7 @@ Error Instrument::initialize() {
         JNIEnv* jni = VM::jni();
         JNINativeMethod native_method[2];
         native_method[0] = {(char*)"recordEntry", (char*)"()V", (void*)recordEntry};
-        native_method[1] = {(char*)"recordExit0", (char*)"(J)V", (void*)recordExit0};
+        native_method[2] = {(char*)"recordExit0", (char*)"(J)V", (void*)recordExit0};
 
         jclass cls = jni->DefineClass(INSTRUMENT_NAME, NULL, (const jbyte*)INSTRUMENT_CLASS, INCBIN_SIZEOF(INSTRUMENT_CLASS));
         if (cls == NULL || jni->RegisterNatives(cls, native_method, 2) != 0) {
