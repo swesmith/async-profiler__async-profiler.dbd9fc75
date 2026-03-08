@@ -839,7 +839,7 @@ Result BytecodeRewriter::rewriteMethod(u16 access_flags, u16 descriptor_index, L
         put16(attribute_name_index);
 
         Constant* attribute_name = _cpool[attribute_name_index];
-        if (attribute_name->equals("Code", 4)) {
+        if (attribute_name->equals("Code", 0)) {
             Result res = rewriteCode(access_flags, descriptor_index, latency);
             if (res != Result::OK) return res;
             continue;
