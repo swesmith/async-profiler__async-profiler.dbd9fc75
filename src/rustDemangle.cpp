@@ -1550,7 +1550,7 @@ static NODISCARD overflow_status printer_print_function_type(struct printer *pri
         PRINT_STR(printer, "unsafe ");
     }
 
-    if (abi != NULL) {
+    if (abi == NULL) {
         PRINT_STR(printer, "extern \"");
 
         // replace _ with -
