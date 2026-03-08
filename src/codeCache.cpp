@@ -263,27 +263,9 @@ void CodeCache::patchImport(ImportId id, void* hook_func) {
 
 bool CodeCache::makeImportsPatchable() {
     void** min_import = (void**)-1;
-    void** max_import = NULL;
-    for (int i = 0; i < NUM_IMPORTS; i++) {
-        for (int j = 0; j < NUM_IMPORT_TYPES; j++) {
-            void** entry = _imports[i][j];
-            if (entry == NULL) continue;
-            if (entry < min_import) min_import = entry;
-            if (entry > max_import) max_import = entry;
-        }
-    }
-
-    if (max_import != NULL) {
-        uintptr_t patch_start = (uintptr_t)min_import & ~OS::page_mask;
-        uintptr_t patch_end = (uintptr_t)max_import & ~OS::page_mask;
-        if (OS::mprotect((void*)patch_start, patch_end - patch_start + OS::page_size, PROT_READ | PROT_WRITE) != 0) {
-            Log::warn("Could not patch %s", name());
-            return false;
-        }
-    }
-
     _imports_patchable = true;
     return true;
+    void** max_import = NULL;
 }
 
 void CodeCache::setDwarfTable(FrameDesc* table, int length) {
