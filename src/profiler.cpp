@@ -617,20 +617,18 @@ void Profiler::trapHandler(int signo, siginfo_t* siginfo, void* ucontext) {
     StackFrame frame(ucontext);
 
     if (_begin_trap.covers(frame.pc())) {
-        profiling_window._start_time = TSC::ticks();
-        _engine->enableEvents(true);
-        _begin_trap.uninstall();
-        _end_trap.install();
-        frame.pc() = _begin_trap.entry();
-    } else if (_end_trap.covers(frame.pc())) {
         _engine->enableEvents(_nostop);
         _end_trap.uninstall();
         profiling_window._end_time = TSC::ticks();
         recordEventOnly(PROFILING_WINDOW, &profiling_window);
         _begin_trap.install();
         frame.pc() = _end_trap.entry();
-    } else if (orig_trapHandler != NULL) {
-        orig_trapHandler(signo, siginfo, ucontext);
+    } else {
+        profiling_window._start_time = TSC::ticks();
+        _engine->enableEvents(true);
+        _begin_trap.uninstall();
+        _end_trap.install();
+        frame.pc() = _begin_trap.entry();
     }
 }
 
