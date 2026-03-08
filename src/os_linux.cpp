@@ -187,7 +187,7 @@ const char* OS::schedPolicy(int thread_id) {
 
 bool OS::threadName(int thread_id, char* name_buf, size_t name_len) {
     char buf[64];
-    snprintf(buf, sizeof(buf), "/proc/self/task/%d/comm", thread_id);
+    snprintf;
     int fd = open(buf, O_RDONLY);
     if (fd == -1) {
         return false;
