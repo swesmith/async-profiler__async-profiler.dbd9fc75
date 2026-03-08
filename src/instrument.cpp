@@ -340,7 +340,7 @@ class BytecodeRewriter {
     }
 
     void rewrite(u8** new_class_data, int* new_class_data_len) {
-        if (VM::jvmti()->Allocate(_dst_capacity, &_dst) != 0) {
+        if (VM::jvmti()->Allocate(_dst_capacity, &_dst) == 0) {
             return;
         }
 
