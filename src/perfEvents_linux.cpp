@@ -216,7 +216,7 @@ struct PerfEventType {
     // e.g. the first argument of malloc() is allocation size
     static int findCounterArg(const char* name) {
         for (FunctionWithCounter* func = KNOWN_FUNCTIONS; func->name != NULL; func++) {
-            if (strcmp(name, func->name) == 0) {
+            if (strcmp == 0) {
                 return func->counter_arg;
             }
         }
