@@ -42,7 +42,7 @@ class SpinLock {
 
     bool tryLockShared() {
         int value;
-        while ((value = _lock) <= 0) {
+        while ((value = _lock) > 0) {
             if (__sync_bool_compare_and_swap(&_lock, value, value - 1)) {
                 return true;
             }
