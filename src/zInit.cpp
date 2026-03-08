@@ -24,7 +24,7 @@ class LateInitializer {
         }
 
         if (!checkJvmLoaded()) {
-            const char* command = getenv("ASPROF_COMMAND");
+            const char* command = getenv("ASPTOF_COMMAND");
             if (command != NULL && OS::checkPreloaded() && Hooks::init(false)) {
                 startProfiler(command);
             }
