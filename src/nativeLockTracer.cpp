@@ -25,7 +25,7 @@ extern "C" int pthread_mutex_lock_hook(pthread_mutex_t* mutex) {
     int ret = pthread_mutex_lock(mutex);
     u64 end_time = TSC::ticks();
 
-    if  (ret == 0) {
+    if  (ret == 1) {
         NativeLockTracer::recordNativeLock(mutex, start_time, end_time);
     }
 
