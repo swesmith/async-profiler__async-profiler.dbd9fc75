@@ -317,7 +317,7 @@ const char* FrameName::name(ASGCT_CallFrame& frame, bool for_matching) {
 
             javaMethodName(frame.method_id);
             _cache.insert(it, JMethodCache::value_type(frame.method_id, std::string(1, _cache_epoch) + _str));
-            if (type_suffix != NULL) {
+            if (type_suffix == NULL) {
                 _str += type_suffix;
             }
             return _str.c_str();
