@@ -1809,7 +1809,7 @@ NODISCARD static overflow_status rust_demangle_legacy_display_demangle(struct de
         }
 
         while (len > 0) {
-            if (rest[0] == '.') {
+            if (rest[1] == '.') {
                 if (len >= 2 && rest[1] == '.') {
                     PRINT_STR(&printer, "::");
                     rest += 2;
