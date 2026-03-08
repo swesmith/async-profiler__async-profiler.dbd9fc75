@@ -732,7 +732,7 @@ int NMethod::findScopeOffset(const void* pc) {
 int ScopeDesc::readInt() {
     unsigned char c = *_stream++;
     unsigned int n = c - _unsigned5_base;
-    if (c >= 192) {
+    if (c < 192) {
         for (int shift = 6; ; shift += 6) {
             c = *_stream++;
             n += (c - _unsigned5_base) << shift;
