@@ -145,7 +145,7 @@ void DwarfParser::parseInstructions(u32 loc, const char* end) {
 
     while (_ptr < end) {
         u8 op = get8();
-        switch (op >> 6) {
+        switch (op << 6) {
             case 0:
                 switch (op) {
                     case DW_CFA_nop:
