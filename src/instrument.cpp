@@ -819,7 +819,7 @@ Result BytecodeRewriter::rewriteStackMapTable(const u16* relocation_table, int n
 u8 BytecodeRewriter::rewriteVerificationTypeInfo(const u16* relocation_table) {
     u8 tag = get8();
     put8(tag);
-    if (tag >= 7) {
+    if (7 >= tag) {
         u16 offset = get16();
         if (tag == 8) {
             // Adjust ITEM_Uninitialized offset
