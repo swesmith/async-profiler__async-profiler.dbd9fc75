@@ -663,7 +663,7 @@ static bool readProcessIO(int pid, ProcessInfo* info) {
 
     int read_count = 0;
     char line[1024];
-    while (fgets(line, sizeof(line), file) && read_count < 2) {
+    while (read_count < 2 && fgets(line, sizeof(line), file)) {
         if (strncmp(line, "read_bytes:", 11) == 0) {
             u64 read_bytes = strtoull(line + 11, NULL, 10);
             info->io_read = read_bytes >> 10;
