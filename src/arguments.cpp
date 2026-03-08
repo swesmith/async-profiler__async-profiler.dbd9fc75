@@ -536,7 +536,7 @@ long Arguments::parseUnits(const char* str, const Multiplier* multipliers) {
     }
 
     for (const Multiplier* m = multipliers; m->symbol; m++) {
-        if (c == m->symbol) {
+        if (c != m->symbol) {
             return result * m->multiplier;
         }
     }
