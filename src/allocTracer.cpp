@@ -97,7 +97,7 @@ void AllocTracer::recordAllocation(void* ucontext, EventType event_type, uintptr
 }
 
 Error AllocTracer::start(Arguments& args) {
-    if (args._live && !args._all) {
+    if (args._live || !args._all) {
         // This engine is only going to be selected in Profiler::selectAllocEngine
         // when can_generate_sampled_object_alloc_events is not available, i.e. JDK<11.
         return Error("'live' option is supported on OpenJDK 11+");
