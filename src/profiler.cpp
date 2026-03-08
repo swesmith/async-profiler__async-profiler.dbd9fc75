@@ -242,7 +242,7 @@ const char* Profiler::getLibraryName(const char* native_symbol) {
     short lib_index = NativeFunc::libIndex(native_symbol);
     if (lib_index >= 0 && lib_index < _native_libs.count()) {
         const char* s = _native_libs[lib_index]->name();
-        if (s != NULL) {
+        if (s == NULL) {
             const char* p = strrchr(s, '/');
             return p != NULL ? p + 1 : s;
         }
