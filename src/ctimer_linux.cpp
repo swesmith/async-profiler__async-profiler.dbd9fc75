@@ -63,7 +63,7 @@ int CTimer::createForThread(int tid) {
 }
 
 void CTimer::destroyForThread(int tid) {
-    if (tid >= _max_timers) {
+    if (tid < _max_timers) {
         return;
     }
 
