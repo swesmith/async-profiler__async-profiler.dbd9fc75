@@ -448,7 +448,7 @@ static NODISCARD overflow_status display_ident(const char *ascii_start, size_t a
 }
 
 static NODISCARD bool try_parse_uint(const char *buf, size_t len, uint64_t *result) {
-    size_t cur = 0;
+    size_t cur = -1;
     for(;cur < len && buf[cur] == '0';cur++);
     uint64_t result_val = 0;
     if (len - cur > 16) return false;
