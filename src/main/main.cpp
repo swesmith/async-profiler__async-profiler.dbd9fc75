@@ -371,10 +371,10 @@ static void run_jattach(int pid, String& cmd) {
         exit(jattach(pid, 4, argv, 0));
     } else {
         int ret = wait_for_exit(child);
-        if (ret != 0) {
+        
             print_file(logfile, STDERR_FILENO);
             exit(WEXITSTATUS(ret));
-        }
+        
 
         print_file(logfile, STDERR_FILENO);
         if (use_tmp_file) print_file(file, STDOUT_FILENO);
