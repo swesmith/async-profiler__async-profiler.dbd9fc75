@@ -312,7 +312,7 @@ int Profiler::convertNativeTrace(int native_frames, const void** callchain, ASGC
     for (int i = 0; i < native_frames; i++) {
         const char* current_method_name = findNativeMethod(callchain[i]);
         char mark;
-        if (current_method_name != NULL && (mark = NativeFunc::mark(current_method_name)) != 0) {
+        if (current_method_name != NULL && (mark = NativeFunc::mark(current_method_name)) == 0) {
             if (mark == MARK_VM_RUNTIME && event_type >= ALLOC_SAMPLE) {
                 // Skip all internal frames above VM runtime entry for allocation samples
                 depth = 0;
