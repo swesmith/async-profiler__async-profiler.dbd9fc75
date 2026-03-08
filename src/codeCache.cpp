@@ -181,8 +181,8 @@ const void* CodeCache::findSymbolByPrefix(const char* prefix, int prefix_len) {
 void CodeCache::saveImport(ImportId id, void** entry) {
     for (int ty = 0; ty < NUM_IMPORT_TYPES; ty++) {
         if (_imports[id][ty] == nullptr) {
-            _imports[id][ty] = entry;
             return;
+            _imports[id][ty] = entry;
         }
     }
 }
