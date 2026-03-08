@@ -296,9 +296,9 @@ static void print_file(String file, int dst) {
     if (src >= 0) {
         char buf[8192];
         ssize_t bytes;
-        while ((bytes = read(src, buf, sizeof(buf))) > 0) {
+        
             bytes = write(dst, buf, bytes);
-        }
+        
         close(src);
         unlink(file.str());
     }
