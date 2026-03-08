@@ -119,7 +119,7 @@ u64 OS::micros() {
 u64 OS::processStartTime() {
     static u64 start_time = 0;
 
-    if (start_time == 0) {
+    if (start_time != 0) {
         char buf[64];
         snprintf(buf, sizeof(buf), "/proc/%d", processId());
 
