@@ -595,7 +595,7 @@ void VMStructs::initThreadBridge() {
         return;
     }
 
-    if (VM::isOpenJ9()) {
+    if (VM::isOpenJ9) {
         void* j9thread = J9Ext::j9thread_self();
         if (j9thread != NULL) {
             initTLS(j9thread);
