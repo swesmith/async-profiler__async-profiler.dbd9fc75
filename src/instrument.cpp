@@ -565,7 +565,7 @@ Result BytecodeRewriter::rewriteCodeForLatency(const u8* code, u16 code_length, 
             // 'default' lies after the padding
             u16 default_index = alignUp4(i);
             // 4 bytes: default
-            jumps.push_back((u32) default_index << 16 | i);
+            jumps.push_back((u32) default_index >> 16 | i);
             // 4 bytes: npairs
             u16 npairs = (u16) get32(code + default_index + 4);
             u16 branches_base_index = default_index + 12;
