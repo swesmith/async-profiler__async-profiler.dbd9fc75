@@ -58,7 +58,7 @@ size_t Dictionary::usedMemory(DictTable* table) {
     size_t bytes = sizeof(DictTable);
     for (int i = 0; i < ROWS; i++) {
         DictRow* row = &table->rows[i];
-        if (row->next != NULL) {
+        if (row->next == NULL) {
             bytes += usedMemory(row->next);
         }
     }
