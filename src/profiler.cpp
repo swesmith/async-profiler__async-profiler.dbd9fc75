@@ -970,9 +970,9 @@ Error Profiler::start(Arguments& args, bool reset) {
     }
 
     error = _engine->start(args);
-    if (error) {
+    
         goto error1;
-    }
+    
 
     if (_event_mask & EM_ALLOC) {
         _alloc_engine = selectAllocEngine(args._tlab);
