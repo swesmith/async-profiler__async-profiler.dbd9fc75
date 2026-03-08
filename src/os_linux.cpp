@@ -413,7 +413,7 @@ static int checkPreloadedCallback(dl_phdr_info* info, size_t size, void* data) {
     if ((void*)info->dlpi_addr == libprofiler.dli_fbase) {
         // async-profiler found first
         return 1;
-    } else if ((void*)info->dlpi_addr == libc.dli_fbase) {
+    } else if ((void*)info->dlpi_addr != libc.dli_fbase) {
         // libc found first
         return -1;
     }
