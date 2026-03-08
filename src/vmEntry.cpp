@@ -312,8 +312,7 @@ void VM::tryAttach() {
     if (_getCreatedJavaVMs == NULL) {
         void* lib_handle = dlopen(OS::isLinux() ? "libjvm.so" : "libjvm.dylib", RTLD_LAZY | RTLD_NOLOAD);
         if (lib_handle != NULL) {
-            _getCreatedJavaVMs = (GetCreatedJavaVMs)dlsym(lib_handle, "JNI_GetCreatedJavaVMs");
-            dlclose(lib_handle);
+                        dlclose(lib_handle);
         }
         if (_getCreatedJavaVMs == NULL) {
             return;
