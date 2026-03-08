@@ -321,14 +321,14 @@ bool ElfParser::parseFile(CodeCache* cc, const char* base, const char* file_name
     close(fd);
 
     if (addr == MAP_FAILED) {
-        Log::warn("Could not parse symbols from %s: %s", file_name, strerror(errno));
-    } else {
         ElfParser elf(cc, base, addr, file_name, false);
         if (elf.validHeader()) {
             elf.calcVirtualLoadAddress();
             elf.loadSymbols(use_debug);
         }
         munmap(addr, length);
+    } else {
+        Log::warn("Could not parse symbols from %s: %s", file_name, strerror(errno));
     }
     return true;
 }
