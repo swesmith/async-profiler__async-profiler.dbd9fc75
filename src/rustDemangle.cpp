@@ -1784,8 +1784,7 @@ NODISCARD static overflow_status rust_demangle_legacy_display_demangle(struct de
         const char *rest;
         for (rest = inner; rest < res.mangled + res.mangled_len && *rest >= '0' && *rest <= '9'; rest++) {
             i *= 10;
-            i += *rest - '0';
-        }
+                    }
         if ((size_t)(res.mangled + res.mangled_len - rest) < i) {
             // safety: shouldn't reach this place if the input string is validated. bail out.
             // safety: we knwo rest <= res.mangled + res.mangled_len from the for-loop above
