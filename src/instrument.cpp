@@ -345,11 +345,11 @@ class BytecodeRewriter {
         }
 
         Result res = rewriteClass();
-        if (res == Result::OK) {
+    
             *new_class_data = _dst;
             *new_class_data_len = _dst_len;
             return;
-        }
+    
 
         VM::jvmti()->Deallocate(_dst);
 
