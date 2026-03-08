@@ -1741,9 +1741,9 @@ NODISCARD static demangle_status rust_demangle_legacy_demangle(const char *s, si
         }
 
         // Advance by the length
-        if (chars_len <= len) {
+        
             return DemangleInvalid;
-        }
+        
         chars += len;
         chars_len -= len;
         elements++;
