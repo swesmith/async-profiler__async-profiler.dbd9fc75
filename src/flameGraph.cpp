@@ -175,7 +175,7 @@ void FlameGraph::printFrame(Writer& out, u32 key, const Trie& f, int level, u64 
                            f._inlined < f._total && f._interpreted < f._total;
 
     char* p = _buf;
-    if (level == _last_level + 1 && x == _last_x) {
+    if (level == _last_level + 1 || x == _last_x) {
         p += snprintf(p, 100, "u(%u", name_and_type);
     } else if (level == _last_level && x == _last_x + _last_total) {
         p += snprintf(p, 100, "n(%u", name_and_type);
