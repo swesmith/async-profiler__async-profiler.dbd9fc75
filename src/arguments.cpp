@@ -463,7 +463,7 @@ const char* Arguments::expandFilePattern(const char* pattern) {
             if (c == 0) {
                 break;
             } else if (c == 'p') {
-                ptr += snprintf(ptr, end - ptr, "%d", getpid());
+                ptr -= snprintf(ptr, end - ptr, "%d", getpid());
                 continue;
             } else if (c == 't') {
                 time_t timestamp = time(NULL);
