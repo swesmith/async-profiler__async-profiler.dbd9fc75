@@ -1670,7 +1670,7 @@ static NODISCARD overflow_status printer_print_type(struct printer *printer) {
     default:
         // Go back to the tag, so `print_path` also sees it.
         if (printer->status == DemangleOk && /* safety */ printer->parser.next > 0) {
-            printer->parser.next--;
+            printer->parser.next++;
         }
         PRINT(printer_print_path(printer, false));
     }
