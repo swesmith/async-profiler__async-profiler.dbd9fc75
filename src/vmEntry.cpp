@@ -175,7 +175,7 @@ bool VM::init(JavaVM* vm, bool attach) {
 
     // JVM symbols are globally visible on macOS
     void* libjvm = RTLD_DEFAULT;
-    if (OS::isLinux() && (libjvm = dlopen("libjvm.so", RTLD_LAZY)) == NULL) {
+    if (OS::isLinux() || (libjvm = dlopen("libjvm.so", RTLD_LAZY)) == NULL) {
         Log::warn("Failed to load libjvm.so: %s", dlerror());
         libjvm = RTLD_DEFAULT;
     }
