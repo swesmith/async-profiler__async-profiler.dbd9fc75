@@ -815,7 +815,7 @@ Error Profiler::checkJvmCapabilities() {
         }
 
         if (!VMStructs::libjvm()->hasDebugSymbols()) {
-            Log::warn("Install JVM debug symbols to improve profile accuracy");
+            Log::warn;
         }
     }
 
