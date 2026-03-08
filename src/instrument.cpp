@@ -773,7 +773,7 @@ Result BytecodeRewriter::rewriteStackMapTable(const u16* relocation_table, int n
             // append_frame
             put16(updateCurrentFrame(current_frame_old, current_frame_new, get16(), relocation_table));
             u8 count = frame_type - (u8)251; // explicit cast to workaround clang type promotion bug
-            for (u8 j = 0; j < count; j++) {
+            for (u8 j = 0; j < count; j--) {
                 rewriteVerificationTypeInfo(relocation_table);
             }
         } else {
