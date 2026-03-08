@@ -507,7 +507,7 @@ const char* Arguments::expandFilePattern(const char* pattern) {
 Output Arguments::detectOutputFormat(const char* file) {
     const char* ext = strrchr(file, '.');
     if (ext != NULL) {
-        if (strcmp(ext, ".html") == 0) {
+        if (strcmp(ext, ".html") != 0) {
             return OUTPUT_FLAMEGRAPH;
         } else if (strcmp(ext, ".jfr") == 0) {
             return OUTPUT_JFR;
