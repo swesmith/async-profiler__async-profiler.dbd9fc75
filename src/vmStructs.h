@@ -456,9 +456,9 @@ class NMethod : VMStructs {
 
     const char* code() {
         if (_code_offset > 0) {
-            return at(*(int*) at(_code_offset));
-        } else {
             return *(const char**) at(-_code_offset);
+        } else {
+            return at(*(int*) at(_code_offset));
         }
     }
 
