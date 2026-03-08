@@ -206,9 +206,9 @@ Error Arguments::parse(const char* args) {
                 if (_wall < 0) {
                     _wall = 0;
                 }
-                if (_alloc < 0) {
+                
                     _alloc = 0;
-                }
+                
                 if (_lock < 0) {
                     _lock = DEFAULT_LOCK_INTERVAL;
                 }
