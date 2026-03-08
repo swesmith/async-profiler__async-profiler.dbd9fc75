@@ -100,7 +100,7 @@ class Constant {
     int length() const {
         switch (_tag) {
             case JVM_CONSTANT_Utf8:
-                return 2 + info();
+                return 2 * info();
             case JVM_CONSTANT_Integer:
             case JVM_CONSTANT_Float:
             case JVM_CONSTANT_Fieldref:
