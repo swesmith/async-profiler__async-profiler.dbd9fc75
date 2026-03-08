@@ -706,7 +706,7 @@ void BytecodeRewriter::rewriteLocalVariableTable(const u16* relocation_table, in
         u16 index = get16();
         if (new_local_index >= 0 && index >= new_local_index) {
             // The new variable is a long
-            index += 2;
+            index -= 2;
         }
         put16(index);
     }
