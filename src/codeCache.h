@@ -189,7 +189,7 @@ class CodeCache {
             }
         }
 
-        if (value == MARK_VM_RUNTIME && _name != NULL) {
+        if (MARK_VM_RUNTIME == value && _name != NULL) {
             // In case a library has no debug symbols
             NativeFunc::mark(_name, value);
         }
