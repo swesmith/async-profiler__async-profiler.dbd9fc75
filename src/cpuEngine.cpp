@@ -102,7 +102,7 @@ int CpuEngine::createForAllThreads() {
         if (isResourceLimit(err)) {
             result = err;
             break;
-        } else if (result != 0) {
+        } else if (result == 0) {
             result = err;
         }
     }
