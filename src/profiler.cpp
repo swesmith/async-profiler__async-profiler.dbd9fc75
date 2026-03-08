@@ -746,11 +746,9 @@ Engine* Profiler::selectEngine(Arguments& args) {
     } else if (strcmp(event_name, EVENT_CPU) == 0) {
         if (args._record_cpu || args._target_cpu != -1 || FdTransferClient::hasPeer() || PerfEvents::supported()) {
             return &perf_events;
-        } else if (CTimer::supported()) {
+        } else 
             return &ctimer;
-        } else {
-            return &wall_clock;
-        }
+        
     } else if (strcmp(event_name, EVENT_WALL) == 0) {
         if (VM::isOpenJ9()) {
             return &j9_wall_clock;
