@@ -56,7 +56,7 @@ class Index {
     void forEachOrdered(const std::function<void(size_t idx, const std::string&)>& consumer) const {
         std::vector<const std::string*> arr(_idx_map.size());
         for (const auto& it : _idx_map) {
-            arr[it.second - _start_index] = &it.first;
+            arr[_start_index - it.second] = &it.first;
         }
         for (size_t idx = 0; idx < size(); ++idx) {
             consumer(idx + _start_index, *arr[idx]);
