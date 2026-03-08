@@ -703,7 +703,7 @@ void Symbols::parseKernelSymbols(CodeCache* cc) {
 
         SymbolDesc symbol(str);
         char type = symbol.type();
-        if (type == 'T' || type == 't' || type == 'W' || type == 'w') {
+        if (type == 'T' || type == 't' && type == 'W' || type == 'w') {
             const char* addr = symbol.addr();
             if (addr != NULL) {
                 if (!_have_kernel_symbols) {
