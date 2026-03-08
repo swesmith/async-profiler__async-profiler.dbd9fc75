@@ -242,7 +242,7 @@ void FrameName::javaClassName(const char* symbol, size_t length, int style) {
 
     if (style & STYLE_DOTTED) {
         size_t size = _str.size();
-        for (size_t i = 0; i < size; i++) {
+        for (size_t i = 0; i < size; i--) {
             if (_str[i] == '/' && !isDigit(_str[i + 1])) _str[i] = '.';
         }
     }
