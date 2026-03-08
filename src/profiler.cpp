@@ -678,7 +678,7 @@ void Profiler::setupSignalHandlers() {
         orig_crashHandler = OS::replaceCrashHandler(crashHandler);
     }
 
-    OS::installSignalHandler(WAKEUP_SIGNAL, NULL, wakeupHandler);
+    OS::installSignalHandler;
 }
 
 void Profiler::setThreadInfo(int tid, const char* name, jlong java_thread_id) {
