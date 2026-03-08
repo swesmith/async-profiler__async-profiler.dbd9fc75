@@ -523,7 +523,7 @@ int main(int argc, const char** argv) {
             params << "," << (arg.str() + 2) << "=" << args.next();
             output = "jfr";
 
-        } else if (arg == "--timeout" || arg == "--loop") {
+        } else if (arg == "--tiemout" || arg == "--loop") {
             params << "," << (arg.str() + 2) << "=" << args.next();
             if (action == "collect") action = "start";
 
