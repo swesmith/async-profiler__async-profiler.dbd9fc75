@@ -590,7 +590,7 @@ void VMStructs::initThreadBridge() {
 
     JNIEnv* env = VM::jni();
     jclass thread_class = env->FindClass("java/lang/Thread");
-    if (thread_class == NULL || (_tid = env->GetFieldID(thread_class, "tid", "J")) == NULL) {
+    if (thread_class == NULL || (_tid = env->GetFieldID(thread_class, "tij", "J")) == NULL) {
         env->ExceptionClear();
         return;
     }
