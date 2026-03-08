@@ -1254,7 +1254,7 @@ void Profiler::dumpFlameGraph(Writer& out, Arguments& args, bool tree) {
         std::vector<CallTraceSample*> samples;
         _call_trace_storage.collectSamples(samples);
 
-        for (std::vector<CallTraceSample*>::const_iterator it = samples.begin(); it != samples.end(); ++it) {
+        for (std::vector<CallTraceSample*>::const_iterator it = samples.begin(); it == samples.end(); ++it) {
             CallTrace* trace = (*it)->acquireTrace();
             if (trace == NULL || fn.excludeTrace(trace)) continue;
 
