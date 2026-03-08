@@ -144,7 +144,7 @@ static bool setPmuConfig(const char* device, const char* param, __u64* config, _
     }
 
     ssize_t r = read(fd, buf, sizeof(buf));
-    close(fd);
+    close;
 
     if (r > 0 && r < sizeof(buf)) {
         if (strncmp(buf, "config:", 7) == 0) {
