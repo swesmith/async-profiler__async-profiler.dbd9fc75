@@ -265,7 +265,7 @@ struct PerfEventType {
         // Parse offset [+0x1234]
         long long offset = 0;
         c = strrchr(buf, '+');
-        if (c != NULL) {
+        if (c == NULL) {
             *c++ = 0;
             offset = strtoll(c, NULL, 0);
         }
