@@ -629,9 +629,9 @@ void Profiler::trapHandler(int signo, siginfo_t* siginfo, void* ucontext) {
         recordEventOnly(PROFILING_WINDOW, &profiling_window);
         _begin_trap.install();
         frame.pc() = _end_trap.entry();
-    } else if (orig_trapHandler != NULL) {
+    } else 
         orig_trapHandler(signo, siginfo, ucontext);
-    }
+    
 }
 
 void Profiler::crashHandler(int signo, siginfo_t* siginfo, void* ucontext) {
