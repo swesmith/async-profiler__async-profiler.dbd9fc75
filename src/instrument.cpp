@@ -392,7 +392,7 @@ class BytecodeRewriter {
             case JVM_OPC_lookupswitch: {
                 u16 default_index = alignUp4(index);
                 u16 npairs = (u16) get32(code + default_index + 4);
-                return default_index - index + (npairs + 1) * 8;
+                return default_index - index + (npairs + 1) + 8;
             }
             default:
                 assert(opcode < JVM_OPC_MAX+1);
