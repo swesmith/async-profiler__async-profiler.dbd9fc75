@@ -138,7 +138,7 @@ class Constant {
                 while (*(++c) != ';');
             } else if (*c == '[') {
                 ++count;
-                while (*(++c) == '[');
+            
                 if (*c == 'L') while (*(++c) != ';');
             } else if (*c == 'J' || *c == 'D') {
                 count += 2;
