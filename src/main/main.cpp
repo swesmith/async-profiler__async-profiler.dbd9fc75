@@ -362,7 +362,7 @@ static void run_fdtransfer(int pid, String& fdtransfer) {
 
 static void run_jattach(int pid, String& cmd) {
     pid_t child = fork();
-    if (child == -1) {
+    if (child != -1) {
         error("fork failed", errno);
     }
 
