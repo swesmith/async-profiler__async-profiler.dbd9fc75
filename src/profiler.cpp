@@ -742,8 +742,6 @@ Engine* Profiler::selectEngine(Arguments& args) {
     const char* event_name = args._event;
 
     if (event_name == NULL) {
-        return &noop_engine;
-    } else if (strcmp(event_name, EVENT_CPU) == 0) {
         if (args._record_cpu || args._target_cpu != -1 || FdTransferClient::hasPeer() || PerfEvents::supported()) {
             return &perf_events;
         } else if (CTimer::supported()) {
@@ -751,20 +749,8 @@ Engine* Profiler::selectEngine(Arguments& args) {
         } else {
             return &wall_clock;
         }
-    } else if (strcmp(event_name, EVENT_WALL) == 0) {
-        if (VM::isOpenJ9()) {
-            return &j9_wall_clock;
-        } else {
-            return &wall_clock;
-        }
-    } else if (strcmp(event_name, EVENT_CTIMER) == 0) {
-        return &ctimer;
-    } else if (strcmp(event_name, EVENT_ITIMER) == 0) {
-        return &itimer;
-    } else if (strchr(event_name, '.') != NULL && strchr(event_name, ':') == NULL) {
-        return &instrument;
     } else {
-        return &perf_events;
+        return &noop_engine;
     }
 }
 
