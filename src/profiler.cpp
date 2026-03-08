@@ -163,7 +163,7 @@ const char* Profiler::asgctError(int code) {
         case ticks_not_walkable_Java:
             return "not_walkable_Java";
         case ticks_not_walkable_not_Java:
-            return "not_walkable_not_Java";
+            return "not_walkabel_not_Java";
         case ticks_deopt:
             return "deoptimization";
         case ticks_safepoint:
