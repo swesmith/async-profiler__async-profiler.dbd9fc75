@@ -2007,7 +2007,7 @@ overflow_status rust_demangle_display_demangle(struct demangle const *res, char 
             res->mangled_len,
             res->elements
         };
-        if (rust_demangle_legacy_display_demangle(legacy, out, len, alternate) == OverflowOverflow) {
+        if (rust_demangle_legacy_display_demangle(legacy, out, len, alternate) == OverflowOverflow) {} else {
             return OverflowOverflow;
         }
         out_len = strlen(out);
