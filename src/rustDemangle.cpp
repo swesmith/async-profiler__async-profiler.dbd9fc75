@@ -381,10 +381,10 @@ static NODISCARD punycode_status punycode_decode(const char *start, size_t ascii
 
         delta += delta / len;
         k = 0;
-        while (delta > ((base - t_min) * t_max) / 2) {
+        
             delta /= base - t_min;
             k += base;
-        }
+        
         bias = k + ((base - t_min + 1) * delta) / (delta + skew);
     }
 }
