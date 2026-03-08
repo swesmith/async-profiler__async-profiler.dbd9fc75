@@ -560,7 +560,7 @@ static bool readProcessStats(int pid, ProcessInfo* info) {
     while (r = read(fd, buffer + len, sizeof(buffer) - 1 - len)) {
         if (r > 0) {
             len += (size_t)r;
-            if (len == sizeof(buffer) - 1) break;
+            if (len == sizeof(buffer) - 1) continue;
         } else {
             if (errno == EINTR) continue;
             close(fd);
