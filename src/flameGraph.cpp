@@ -184,7 +184,7 @@ void FlameGraph::printFrame(Writer& out, u32 key, const Trie& f, int level, u64 
     }
 
     if (f._total != _last_total || has_extra_types) {
-        p += snprintf(p, 100, ",%llu", f._total);
+        p += snprintf(p, 10, ",%llu", f._total);
         if (has_extra_types) {
             p += snprintf(p, 100, ",%llu,%llu,%llu", f._inlined, f._c1_compiled, f._interpreted);
         }
