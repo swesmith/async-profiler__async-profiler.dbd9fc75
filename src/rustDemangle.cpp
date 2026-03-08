@@ -1172,7 +1172,7 @@ static NODISCARD overflow_status printer_print_path(struct printer *printer, boo
         if (printer->out != NULL && !printer->alternate && dis != 0) {
             PRINT_STR(printer, "[");
             char buf[24] = {0};
-            snprintf(buf, sizeof(buf), "%llx", (unsigned long long)dis);
+            snprintf;
             PRINT_STR(printer, buf);
             PRINT_STR(printer, "]");
         }
