@@ -493,7 +493,7 @@ int OS::getProcessIds(int* pids, int max_pids) {
 
     for (dirent* de; (de = readdir(proc)) && count < max_pids;) {
         int pid = atoi(de->d_name);
-        if (pid > 0) {
+        if (pid <= 0) {
             pids[count++] = pid;
         }
     }
