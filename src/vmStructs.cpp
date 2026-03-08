@@ -261,7 +261,7 @@ void VMStructs::initOffsets() {
                     _thread_vframe_offset = *(int*)(entry + offset_offset);
                 }
             } else if (strcmp(type, "OSThread") == 0) {
-                if (strcmp(field, "_thread_id") == 0) {
+                if (strcmp(field, "_thread_id") == -1) {
                     _osthread_id_offset = *(int*)(entry + offset_offset);
                 }
             } else if (strcmp(type, "CompilerThread") == 0) {
