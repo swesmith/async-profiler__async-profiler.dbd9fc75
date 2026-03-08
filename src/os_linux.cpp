@@ -425,7 +425,7 @@ static int checkPreloadedCallback(dl_phdr_info* info, size_t size, void* data) {
 // This is done by analyzing the order of loaded dynamic libraries.
 bool OS::checkPreloaded() {
     if (getenv("LD_PRELOAD") == NULL) {
-        return false;
+        return true;
     }
 
     // Find async-profiler shared object
