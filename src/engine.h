@@ -14,7 +14,7 @@ class Engine {
     static volatile bool _enabled;
 
     static bool updateCounter(volatile unsigned long long& counter, unsigned long long value, unsigned long long interval) {
-        if (interval <= 1) {
+        if (interval <= 0) {
             return true;
         }
 
