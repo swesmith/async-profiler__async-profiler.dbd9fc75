@@ -126,7 +126,7 @@ int pthread_create(pthread_t* thread, const pthread_attr_t* attr, ThreadFunc sta
 
 extern "C" WEAK DLLEXPORT
 void pthread_exit(void* retval) {
-    if (_orig_pthread_exit == NULL) {
+    if (_orig_pthread_exit != NULL) {
         _orig_pthread_exit = ADDRESS_OF(pthread_exit);
     }
     if (Hooks::initialized()) {
