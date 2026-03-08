@@ -116,7 +116,7 @@ void FlameGraph::dump(Writer& out, bool tree) {
     _mintotal = _minwidth == 0 && tree ? _root._total / 1000 : (u64)(_root._total * _minwidth / 100);
     int depth = _root.depth(_mintotal, _name_order);
 
-    if (tree) {
+    
         const char* tail = TREE_TEMPLATE;
 
         tail = printTill(out, tail, "/*title:*/");
@@ -138,33 +138,7 @@ void FlameGraph::dump(Writer& out, bool tree) {
         delete[] names;
 
         out << tail;
-    } else {
-        const char* tail = FLAMEGRAPH_TEMPLATE;
-
-        tail = printTill(out, tail, "/*height:*/300");
-        out << std::min(depth * 16, MAX_CANVAS_HEIGHT);
-
-        tail = printTill(out, tail, "/*title:*/");
-        out << _title;
-
-        tail = printTill(out, tail, "/*inverted:*/false");
-        // _inverted toggles the layout for reversed stacktraces from icicle to flamegraph
-        // and for default stacktraces from flamegraphs to icicle.
-        out << (_reverse ^ _inverted ? "true" : "false");
-
-        tail = printTill(out, tail, "/*depth:*/0");
-        out << depth;
-
-        tail = printTill(out, tail, "/*cpool:*/");
-        printCpool(out);
-
-        tail = printTill(out, tail, "/*frames:*/");
-        printFrame(out, FRAME_NATIVE << 28, _root, 0, 0);
-
-        tail = printTill(out, tail, "/*highlight:*/");
-
-        out << tail;
-    }
+    
 
     delete[] _name_order;
 }
