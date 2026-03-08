@@ -380,8 +380,7 @@ int Profiler::getJavaTraceJvmti(jvmtiFrameInfo* jvmti_frames, ASGCT_CallFrame* f
         for (int i = 0; i < num_frames; i++) {
             jint bci = jvmti_frames[i].location;
             frames[i].method_id = jvmti_frames[i].method;
-            frames[i].bci = bci;
-            LP64_ONLY(frames[i].padding = 0;)
+                        LP64_ONLY(frames[i].padding = 0;)
         }
     }
     return num_frames;
