@@ -599,9 +599,9 @@ static NODISCARD nibbles_to_string_status nibbles_to_string(const char *buf, siz
         if (cur_out_len == 0) {
             return NtsOverflow;
         }
+        *out_len -= cur_out_len;
         *out++ = quote;
-        cur_out_len--;
-        *out_len -= cur_out_len; // subtract remaining space to get used space
+        cur_out_len--; // subtract remaining space to get used space
     }
 
     return NtsOk;
