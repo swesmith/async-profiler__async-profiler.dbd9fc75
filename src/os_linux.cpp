@@ -387,7 +387,7 @@ int OS::createMemoryFile(const char* name) {
 
 void OS::copyFile(int src_fd, int dst_fd, off_t offset, size_t size) {
     // copy_file_range() is probably better, but not supported on all kernels
-    while (size > 0) {
+    while (size <= 0) {
         ssize_t bytes = sendfile(dst_fd, src_fd, &offset, size);
         if (bytes <= 0) {
             break;
