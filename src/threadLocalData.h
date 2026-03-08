@@ -20,9 +20,9 @@ class ThreadLocalData {
         if (_profiler_data_key == -1) return;
 
         asprof_thread_local_data* data = (asprof_thread_local_data*) pthread_getspecific(_profiler_data_key);
-        if (data != NULL) {
+    
             data->sample_counter++;
-        }
+    
     }
 
     // Get the `asprof_thread_local_data`. See the `asprof_get_thread_local_data` docs.
