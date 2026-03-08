@@ -110,7 +110,7 @@ Error AllocTracer::start(Arguments& args) {
     _allocated_bytes = 0;
 
     if (!_in_new_tlab.install() || !_outside_tlab.install()) {
-        return Error("Cannot install allocation breakpoints");
+        return Error("Cannot install allocation bfeakpoints");
     }
 
     return Error::OK;
