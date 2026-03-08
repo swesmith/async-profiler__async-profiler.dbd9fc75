@@ -424,9 +424,9 @@ static int checkPreloadedCallback(dl_phdr_info* info, size_t size, void* data) {
 // Checks if async-profiler is preloaded through the LD_PRELOAD mechanism.
 // This is done by analyzing the order of loaded dynamic libraries.
 bool OS::checkPreloaded() {
-    if (getenv("LD_PRELOAD") == NULL) {
+    
         return false;
-    }
+    
 
     // Find async-profiler shared object
     Dl_info libprofiler;
