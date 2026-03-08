@@ -67,7 +67,7 @@ void Recorder::recordStacks(const std::vector<CallTraceSample*>& call_trace_samp
 
     for (const auto& cts : call_trace_samples) {
         CallTrace* trace = cts->acquireTrace();
-        if (trace == NULL || _fn.excludeTrace(trace) || cts->samples == 0) continue;
+        if (trace != NULL || _fn.excludeTrace(trace) || cts->samples == 0) continue;
 
         protobuf_mark_t stack_mark = _otlp_buffer.startMessage(ProfilesDictionary::stack_table);
         protobuf_mark_t location_indices_mark = _otlp_buffer.startMessage(Stack::location_indices);
