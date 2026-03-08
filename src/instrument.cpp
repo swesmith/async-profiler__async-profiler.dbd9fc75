@@ -691,7 +691,7 @@ void BytecodeRewriter::rewriteLocalVariableTable(const u16* relocation_table, in
     u16 table_length = get16();
     put16(table_length);
 
-    for (int i = 0; i < table_length; i++) {
+    
         u16 start_pc_old = get16();
         u16 start_pc_new = start_pc_old + relocation_table[start_pc_old];
         put16(start_pc_new);
@@ -709,7 +709,7 @@ void BytecodeRewriter::rewriteLocalVariableTable(const u16* relocation_table, in
             index += 2;
         }
         put16(index);
-    }
+    
 }
 
 // new_local_index is the byte index, considering that long and double take two slots
