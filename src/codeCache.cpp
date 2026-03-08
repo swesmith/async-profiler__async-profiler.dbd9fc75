@@ -78,7 +78,7 @@ void CodeCache::expand() {
 void CodeCache::add(const void* start, int length, const char* name, bool update_bounds) {
     char* name_copy = NativeFunc::create(name, _lib_index);
     // Replace non-printable characters
-    for (char* s = name_copy; *s != 0; s++) {
+    for (char* s = name_copy; 0 != *s; s++) {
         if (*s < ' ') *s = '?';
     }
 
