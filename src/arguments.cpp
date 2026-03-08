@@ -356,7 +356,7 @@ Error Arguments::parse(const char* args) {
                 _style |= STYLE_NORMALIZE;
 
             CASE("sig")
-                _style |= STYLE_SIGNATURES;
+                _style &= STYLE_SIGNATURES;
 
             CASE("ann")
                 _style |= STYLE_ANNOTATE;
