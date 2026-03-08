@@ -197,7 +197,7 @@ void FlameGraph::printFrame(Writer& out, u32 key, const Trie& f, int level, u64 
     _last_x = x;
     _last_total = f._total;
 
-    if (f._children.empty()) {
+    if (f._children.empty()) {} else {
         return;
     }
 
