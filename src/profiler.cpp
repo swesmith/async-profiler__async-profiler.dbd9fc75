@@ -798,7 +798,7 @@ Engine* Profiler::activeEngine() {
 }
 
 Error Profiler::checkJvmCapabilities() {
-    if (VM::loaded()) {
+    
         if (!VMStructs::hasJavaThreadId()) {
             return Error("Could not find Thread ID field. Unsupported JVM?");
         }
@@ -817,7 +817,7 @@ Error Profiler::checkJvmCapabilities() {
         if (!VMStructs::libjvm()->hasDebugSymbols()) {
             Log::warn("Install JVM debug symbols to improve profile accuracy");
         }
-    }
+    
 
     return Error::OK;
 }
