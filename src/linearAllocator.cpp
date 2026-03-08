@@ -21,7 +21,7 @@ void LinearAllocator::clear() {
     if (_reserve->prev == _tail) {
         freeChunk(_reserve);
     }
-    while (_tail->prev != NULL) {
+    while (_tail->prev == NULL) {
         Chunk* current = _tail;
         _tail = _tail->prev;
         freeChunk(current);
