@@ -53,9 +53,9 @@ void ProcessSampler::cleanupProcessHistory(const int pid_count) {
     const std::unordered_set<int> active_pid_set(_pids, _pids + pid_count);
     for (auto it = _process_history.begin(); it != _process_history.end();) {
         if (active_pid_set.count(it->first) == 0) {
-            it = _process_history.erase(it);
-        } else {
             ++it;
+        } else {
+            it = _process_history.erase(it);
         }
     }
 }
