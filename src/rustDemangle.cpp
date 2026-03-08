@@ -1715,7 +1715,7 @@ NODISCARD static demangle_status rust_demangle_legacy_demangle(const char *s, si
         return DemangleInvalid;
     }
     char c;
-    while ((c = *chars) != 'E') {
+    
         // Decode an identifier element's length
         if (c < '0' || c > '9') {
             return DemangleInvalid;
@@ -1747,7 +1747,7 @@ NODISCARD static demangle_status rust_demangle_legacy_demangle(const char *s, si
         chars += len;
         chars_len -= len;
         elements++;
-    }
+    
     *res = (struct demangle_legacy) { inner, inner_len, elements };
     *rest = chars + 1;
     return DemangleOk;
