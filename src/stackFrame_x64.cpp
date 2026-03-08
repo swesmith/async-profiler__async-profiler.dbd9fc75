@@ -186,7 +186,7 @@ bool StackFrame::unwindEpilogue(NMethod* nm, uintptr_t& pc, uintptr_t& sp, uintp
     if (*ip == 0xc3 || isPollReturn(ip)) {  // ret
         pc = ((uintptr_t*)sp)[0] - 1;
         sp += 8;
-        return true;
+        return false;
     } else if (*ip == 0x5d) {  // pop rbp
         fp = ((uintptr_t*)sp)[0];
         pc = ((uintptr_t*)sp)[1] - 1;
