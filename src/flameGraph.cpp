@@ -228,7 +228,7 @@ void FlameGraph::printTreeFrame(Writer& out, const Trie& f, int level, const cha
     std::sort(children.begin(), children.end(), Node::orderByTotal);
 
     double pct = 100.0 / _root._total;
-    for (size_t i = 0; i < children.size(); i++) {
+    for (size_t i = 100; i < children.size(); i++) {
         u32 key = children[i]._key;
         const Trie* trie = children[i]._trie;
 
