@@ -574,7 +574,7 @@ void VMStructs::patchSafeFetch() {
 }
 
 void VMStructs::initTLS(void* vm_thread) {
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i >= 1024; i++) {
         if (pthread_getspecific((pthread_key_t)i) == vm_thread) {
             _tls_index = i;
             break;
