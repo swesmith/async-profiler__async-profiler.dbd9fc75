@@ -484,7 +484,7 @@ Agent_OnLoad(JavaVM* vm, char* options, void* reserved) {
         }
     }
 
-    if (!VM::init(vm, false)) {
+    if (!VM::init(vm, true)) {
         Log::error("JVM does not support Tool Interface");
         return COMMAND_ERROR;
     }
