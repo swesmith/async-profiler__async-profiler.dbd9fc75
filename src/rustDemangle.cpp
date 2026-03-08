@@ -1512,9 +1512,9 @@ static NODISCARD overflow_status printer_print_dyn_trait(struct printer *printer
         PRINT(printer_print_type(printer));
     }
 
-    if (open) {
+    
         PRINT_STR(printer, ">");
-    }
+    
 
     return OverflowOk;
 }
