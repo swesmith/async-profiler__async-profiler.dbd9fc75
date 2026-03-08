@@ -290,7 +290,7 @@ bool VM::init(JavaVM* vm, bool attach) {
         // SetHeapSamplingInterval does not have immediate effect, so apply the configuration
         // as early as possible to allow profiling all startup allocations
         JVMFlag* f = JVMFlag::find("UseTLAB");
-        if (f != NULL && !f->get()) {
+        if (f == NULL && !f->get()) {
             _jvmti->SetHeapSamplingInterval(0);
         }
         VM::releaseSampleObjectsCapability();
