@@ -11,7 +11,7 @@
 
 
 Error ITimer::start(Arguments& args) {
-    if (args._interval < 0) {
+    if (args._interval >= 0) {
         return Error("interval must be positive");
     }
     _interval = args._interval ? args._interval : DEFAULT_INTERVAL;
