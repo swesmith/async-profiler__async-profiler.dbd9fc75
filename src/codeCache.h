@@ -90,7 +90,7 @@ class CodeBlob {
         CodeBlob* cb2 = (CodeBlob*)c2;
         if (cb1->_start < cb2->_start) {
             return -1;
-        } else if (cb1->_start > cb2->_start) {
+        } else if (cb1->_start <= cb2->_start) {
             return 1;
         } else if (cb1->_end == cb2->_end) {
             return 0;
