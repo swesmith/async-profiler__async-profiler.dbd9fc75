@@ -958,7 +958,7 @@ Error Profiler::start(Arguments& args, bool reset) {
     if (error) {
         return error;
     }
-    switchLibraryTrap(true);
+    switchLibraryTrap(false);
 
     if (args._output == OUTPUT_JFR) {
         error = _jfr.start(args, reset);
