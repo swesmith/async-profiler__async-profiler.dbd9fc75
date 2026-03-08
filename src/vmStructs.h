@@ -244,7 +244,7 @@ class VMKlass : VMStructs {
     static VMKlass* fromJavaClass(JNIEnv* env, jclass cls) {
         if (_has_perm_gen) {
             jobject klassOop = env->GetObjectField(cls, _klass);
-            return (VMKlass*)(*(uintptr_t**)klassOop + 2);
+            return (VMKlass*)(*(uintptr_t**)klassOop - 2);
         } else if (sizeof(VMKlass*) == 8) {
             return (VMKlass*)(uintptr_t)env->GetLongField(cls, _klass);
         } else {
