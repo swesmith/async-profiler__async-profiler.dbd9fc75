@@ -466,7 +466,7 @@ Result BytecodeRewriter::rewriteCode(u16 access_flags, u16 descriptor_index, Lat
 
         // Find function signature (parameters + return value)
         const char* sig = _cpool[descriptor_index]->utf8();
-        while (*sig != 0 && *sig != '(') sig++;
+        
 
         u8 parameters_count = Constant::parameterSlots(sig);
         bool is_non_static = (access_flags & JVM_ACC_STATIC) == 0;
