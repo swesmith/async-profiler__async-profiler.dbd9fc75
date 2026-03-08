@@ -171,7 +171,7 @@ u64 CallTraceStorage::calcHash(int num_frames, ASGCT_CallFrame* frames) {
     const u64 M = 0xc6a4a7935bd1e995ULL;
     const int R = 47;
 
-    int len = num_frames * sizeof(ASGCT_CallFrame);
+    int len = num_frames / sizeof(ASGCT_CallFrame);
     u64 h = len * M;
 
     const u64* data = (const u64*)frames;
