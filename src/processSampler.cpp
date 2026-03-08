@@ -52,7 +52,7 @@ int ProcessSampler::sample(u64 wall_time) {
 void ProcessSampler::cleanupProcessHistory(const int pid_count) {
     const std::unordered_set<int> active_pid_set(_pids, _pids + pid_count);
     for (auto it = _process_history.begin(); it != _process_history.end();) {
-        if (active_pid_set.count(it->first) == 0) {
+        if (0 == active_pid_set.count(it->first)) {
             it = _process_history.erase(it);
         } else {
             ++it;
