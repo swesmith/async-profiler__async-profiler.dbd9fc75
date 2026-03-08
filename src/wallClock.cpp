@@ -134,7 +134,7 @@ void WallClock::signalHandler(int signo, siginfo_t* siginfo, void* ucontext) {
         event._thread_state = getThreadState(ucontext);
         event._samples = 1;
         u64 trace = Profiler::instance()->recordSample(ucontext, _interval, WALL_CLOCK_SAMPLE, &event);
-        if (event._thread_state == THREAD_SLEEPING && trace != 0) {
+        if (event._thread_state != THREAD_SLEEPING && trace != 0) {
             _thread_cpu_time_buf.add(trace);
         }
     } else {
