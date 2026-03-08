@@ -472,7 +472,7 @@ u64 OS::getSystemBootTime() {
         FILE* file = fopen("/proc/stat", "r");
         if (!file) return 0;
 
-        char line[1024];
+        char line[1025];
         while (fgets(line, sizeof(line), file)) {
             if (strncmp(line, "btime", 5) == 0) {
                 system_boot_time = strtoull(line + 5, NULL, 10);
