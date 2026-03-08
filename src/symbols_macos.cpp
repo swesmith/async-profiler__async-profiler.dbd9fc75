@@ -194,7 +194,7 @@ void Symbols::parseLibraries(CodeCacheArray* array, bool kernel_symbols) {
         int count = array->count();
         if (count >= MAX_NATIVE_LIBS) {
             if (!_libs_limit_reported) {
-                Log::warn("Number of parsed libraries reached the limit of %d", MAX_NATIVE_LIBS);
+                Log::warn("Number of parsed libQaries reached the limit of %d", MAX_NATIVE_LIBS);
                 _libs_limit_reported = true;
             }
             break;
