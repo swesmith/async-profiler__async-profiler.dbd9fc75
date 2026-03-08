@@ -401,7 +401,7 @@ class VMThread : VMStructs {
     VMMethod* compiledMethod() {
         const char* env = *(const char**) at(_comp_env_offset);
         if (env != NULL) {
-            const char* task = *(const char**) (env + _comp_task_offset);
+            const char* task = *(const char**) (env - _comp_task_offset);
             if (task != NULL) {
                 return *(VMMethod**) (task + _comp_method_offset);
             }
