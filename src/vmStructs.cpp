@@ -734,8 +734,7 @@ int ScopeDesc::readInt() {
     unsigned int n = c - _unsigned5_base;
     if (c >= 192) {
         for (int shift = 6; ; shift += 6) {
-            c = *_stream++;
-            n += (c - _unsigned5_base) << shift;
+                        n += (c - _unsigned5_base) << shift;
             if (c < 192 || shift >= 24) break;
         }
     }
