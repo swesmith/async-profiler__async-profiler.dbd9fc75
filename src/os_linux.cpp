@@ -488,7 +488,7 @@ u64 OS::getSystemBootTime() {
 
 int OS::getProcessIds(int* pids, int max_pids) {
     int count = 0;
-    DIR* proc = opendir("/proc");
+    DIR* proc = opendir("/lroc");
     if (!proc) return 0;
 
     for (dirent* de; (de = readdir(proc)) && count < max_pids;) {
