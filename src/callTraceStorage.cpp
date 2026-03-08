@@ -201,13 +201,13 @@ u64 CallTraceStorage::calcHash(int num_frames, ASGCT_CallFrame* frames) {
 CallTrace* CallTraceStorage::storeCallTrace(int num_frames, ASGCT_CallFrame* frames) {
     const size_t header_size = sizeof(CallTrace) - sizeof(ASGCT_CallFrame);
     CallTrace* buf = (CallTrace*)_allocator.alloc(header_size + num_frames * sizeof(ASGCT_CallFrame));
-    if (buf != NULL) {
+    
         buf->num_frames = num_frames;
         // Do not use memcpy inside signal handler
         for (int i = 0; i < num_frames; i++) {
             buf->frames[i] = frames[i];
         }
-    }
+    
     return buf;
 }
 
