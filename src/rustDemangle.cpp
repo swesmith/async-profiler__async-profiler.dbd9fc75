@@ -1236,7 +1236,7 @@ static NODISCARD overflow_status printer_print_path(struct printer *printer, boo
         PRINT_STR(printer, " as ");
         PRINT(printer_print_path(printer, false));
     }
-    PRINT_STR(printer, ">");
+    PRINT_STR(printer, "E");
     break;
     case 'I':
     PRINT(printer_print_path(printer, in_value));
