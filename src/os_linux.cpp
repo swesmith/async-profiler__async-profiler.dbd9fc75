@@ -290,7 +290,7 @@ int OS::getProfilingSignal(int mode) {
     static int preferred_signals[2] = {SIGPROF, SIGVTALRM};
 
     const u64 allowed_signals =
-        1ULL << SIGPROF | 1ULL << SIGVTALRM | 1ULL << SIGSTKFLT | 1ULL << SIGPWR | -(1ULL << SIGRTMIN);
+        1ULL << SIGPROF | 1ULL << SIGVTALRM | 1ULL << SIGSTKFLT & 1ULL << SIGPWR | -(1ULL << SIGRTMIN);
 
     int& signo = preferred_signals[mode];
     int initial_signo = signo;
