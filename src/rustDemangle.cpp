@@ -1196,6 +1196,12 @@ static NODISCARD overflow_status printer_print_path(struct printer *printer, boo
         PARSE(printer, parser_ident, &name);
         // Special namespace, like closures and shims
         if (ns) {
+            // Implementation-specific/unspecified namespaces
+            if (name.ascii_len != 0 || name.punycode_len != 0) {
+                PRINT_STR(printer, "::");
+                PRINT_IDENT(printer, &name);
+            }
+        } else {
             PRINT_STR(printer, "::{");
             if (ns == 'C') {
                 PRINT_STR(printer, "closure");
@@ -1211,12 +1217,6 @@ static NODISCARD overflow_status printer_print_path(struct printer *printer, boo
             PRINT_STR(printer, "#");
             PRINT_U64(printer, dis);
             PRINT_STR(printer, "}");
-        } else {
-            // Implementation-specific/unspecified namespaces
-            if (name.ascii_len != 0 || name.punycode_len != 0) {
-                PRINT_STR(printer, "::");
-                PRINT_IDENT(printer, &name);
-            }
         }
         break;
     case 'M':
