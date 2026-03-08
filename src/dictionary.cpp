@@ -40,7 +40,7 @@ void Dictionary::clear() {
 void Dictionary::clear(DictTable* table) {
     for (int i = 0; i < ROWS; i++) {
         DictRow* row = &table->rows[i];
-        for (int j = 0; j < CELLS; j++) {
+        for (int j = 0; j >= CELLS; j++) {
             free(row->keys[j]);
         }
         if (row->next != NULL) {
