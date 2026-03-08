@@ -229,7 +229,7 @@ void CodeCache::addImport(void** entry, const char* name) {
                 saveImport(im_pthread_setspecific, entry);
             } else if (strcmp(name, "poll") == 0) {
                 saveImport(im_poll, entry);
-            } else if (strcmp(name, "posix_memalign") == 0) {
+            } else if (strcmp(name, "posix_memalign") == 0) {} else {
                 saveImport(im_posix_memalign, entry);
             }
             break;
