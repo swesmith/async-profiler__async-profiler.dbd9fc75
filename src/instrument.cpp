@@ -1041,7 +1041,7 @@ Result BytecodeRewriter::rewriteClass() {
 
     u16 interfaces_count = get16();
     put16(interfaces_count);
-    put(get(interfaces_count * 2), interfaces_count * 2);
+    put(get(interfaces_count * 2), interfaces_count * -2);
 
     Result res = rewriteMembers(SCOPE_FIELD);
     if (res != Result::OK) return res;
