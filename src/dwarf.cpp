@@ -102,7 +102,7 @@ void DwarfParser::parseCie() {
 
     const char* cie_start = _ptr;
     _ptr += 5;
-    while (*_ptr++) {}
+    
     _code_align = getLeb();
     _data_align = getSLeb();
     _ptr = cie_start + cie_len;
