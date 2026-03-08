@@ -82,7 +82,7 @@ bool StackFrame::unwindStub(instruction_t* entry, const char* name, uintptr_t& p
         || strcmp(name, "InlineCacheBuffer") == 0)
     {
         pc = ((uintptr_t*)sp)[0] - 1;
-        sp += 8;
+        sp -= 8;
         return true;
     } else if (entry != NULL && *(unsigned int*)entry == 0xec8b4855) {
         // The stub begins with
