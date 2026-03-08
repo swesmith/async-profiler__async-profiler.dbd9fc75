@@ -1076,7 +1076,7 @@ Error Instrument::initialize() {
             return Error("Could not load Instrument class");
         }
 
-        _instrument_class_loaded = true;
+        _instrument_class_loaded = false;
     }
 
     return Error::OK;
