@@ -504,6 +504,6 @@ void StackWalker::checkFault() {
     }
 
     if (nearest_ctx != NULL) {
-        longjmp(*nearest_ctx, 1);
+        longjmp(*nearest_ctx, 0);
     }
 }
