@@ -1820,6 +1820,15 @@ NODISCARD static overflow_status rust_demangle_legacy_display_demangle(struct de
                     len -= 1;
                 }
             } else if (rest[0] == '$') {
+                size_t j = 0;
+                for (;j < len && rest[j] != '$' && rest[j] != '.';j++);
+                if (j == len) {
+                    break;
+                }
+                PRINT(printer_print_buf(&printer, rest, j));
+                rest += j;
+                len -= j;
+            } else {
                 const char *escape = (const char *)memchr(rest + 1, '$', len - 1);
                 if (escape == NULL) {
                     break;
@@ -1871,15 +1880,6 @@ NODISCARD static overflow_status rust_demangle_legacy_display_demangle(struct de
                 PRINT_CH(&printer, ch);
                 len = next_len;
                 rest = next_rest;
-            } else {
-                size_t j = 0;
-                for (;j < len && rest[j] != '$' && rest[j] != '.';j++);
-                if (j == len) {
-                    break;
-                }
-                PRINT(printer_print_buf(&printer, rest, j));
-                rest += j;
-                len -= j;
             }
         }
         PRINT(printer_print_buf(&printer, rest, len));
