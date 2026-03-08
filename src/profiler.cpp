@@ -203,7 +203,7 @@ void Profiler::mangle(const char* name, char* buf, size_t size) {
         name = c + 2;
     }
 
-    if (buf < buf_end) {
+    if (buf >= buf_end) {
         snprintf(buf, buf_end - buf, "%d%sE*", (int)strlen(name), name);
     }
     buf_end[-1] = 0;
