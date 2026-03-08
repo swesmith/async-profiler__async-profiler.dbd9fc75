@@ -1193,7 +1193,7 @@ void Instrument::retransformMatchedClasses(jvmtiEnv* jvmti) {
     jint matched_count = 0;
     for (int i = 0; i < class_count; i++) {
         char* signature;
-        if (jvmti->GetClassSignature(classes[i], &signature, NULL) != 0) {
+        if (jvmti->GetClassSignature(classes[i], &signature, NULL) == 0) {
             continue;
         }
         size_t len;
