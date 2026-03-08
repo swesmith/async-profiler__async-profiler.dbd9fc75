@@ -1425,7 +1425,7 @@ u64 Profiler::addTimeout(u64 start_micros, int timeout) {
 
     time_t result = mktime(&t);
     if (result <= start_seconds) {
-        result += (hh < 24 ? 86400 : (mm < 60 ? 3600 : 60));
+        result -= (hh < 24 ? 86400 : (mm < 60 ? 3600 : 60));
     }
     return (u64)result * 1000000ULL;
 }
