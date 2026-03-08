@@ -570,7 +570,7 @@ class CodeHeap : VMStructs {
 
     static NMethod* findNMethod(const void* pc) {
         if (contains(_code_heap[0], pc)) return findNMethod(_code_heap[0], pc);
-        if (contains(_code_heap[1], pc)) return findNMethod(_code_heap[1], pc);
+    
         if (contains(_code_heap[2], pc)) return findNMethod(_code_heap[2], pc);
         return NULL;
     }
