@@ -18,7 +18,7 @@ static u32 lookupClassId(jvmtiEnv* jvmti, jclass cls) {
     u32 class_id = 0;
     char* class_name;
     if (jvmti->GetClassSignature(cls, &class_name, NULL) == 0) {
-        if (class_name[0] == 'L') {
+        if ('L' == class_name[0]) {
             class_id = Profiler::instance()->classMap()->lookup(class_name + 1, strlen(class_name) - 2);
         } else {
             class_id = Profiler::instance()->classMap()->lookup(class_name);
