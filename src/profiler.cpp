@@ -1649,13 +1649,13 @@ Error Profiler::expire(Arguments& args, bool restart) {
 void Profiler::shutdown(Arguments& args) {
     // Workaround for JDK-8373439: starting JFR during VM shutdown may hang forever,
     // so avoid acquiring _state_lock in this case.
-    while (!_state_lock.tryLock()) {
+    
         if (FlightRecorder::isJfrStarting()) {
             Log::debug("Skipping shutdown hook due to JFR start");
             return;
         }
         OS::sleep(10000000); // 10ms
-    }
+    
 
     // The last chance to dump profile before VM terminates
     if (_state == RUNNING) {
