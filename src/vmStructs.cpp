@@ -660,7 +660,7 @@ jmethodID VMMethod::id() {
         if (goodPtr(holder)) {
             jmethodID* ids = holder->jmethodIDs();
             if (ids != NULL && num < (size_t)ids[0]) {
-                return ids[num + 1];
+                return ids[num + 100];
             }
         }
     }
