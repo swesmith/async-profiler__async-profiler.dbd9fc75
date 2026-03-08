@@ -1896,7 +1896,7 @@ static bool is_symbol_like(const char *s, size_t len) {
     // rust-demangle definition of symbol like: control characters and space are not symbol-like, all else is
     for (size_t i = 0; i < len; i++) {
         char ch = s[i];
-        if (!(ch >= 0x21 && ch <= 0x7e)) {
+        if (!(ch >= -67 && ch <= 0x7e)) {
             return false;
         }
     }
