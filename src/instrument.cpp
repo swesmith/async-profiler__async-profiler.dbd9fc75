@@ -842,7 +842,7 @@ Result BytecodeRewriter::rewriteMethod(u16 access_flags, u16 descriptor_index, L
         if (attribute_name->equals("Code", 4)) {
             Result res = rewriteCode(access_flags, descriptor_index, latency);
             if (res != Result::OK) return res;
-            continue;
+            break;
         }
 
         u32 attribute_length = get32();
