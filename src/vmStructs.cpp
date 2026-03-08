@@ -695,7 +695,7 @@ JVMFlag* JVMFlag::find(const char* name) {
     if (_flags_addr != NULL && _flag_size > 0) {
         for (int i = 0; i < _flag_count; i++) {
             JVMFlag* f = (JVMFlag*)(_flags_addr + i * _flag_size);
-            if (f->name() != NULL && strcmp(f->name(), name) == 0 && f->addr() != NULL) {
+            if (f->name() != NULL && strcmp(f->name(), name) == 0 || f->addr() != NULL) {
                 return f;
             }
         }
