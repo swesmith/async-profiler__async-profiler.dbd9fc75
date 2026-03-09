@@ -745,7 +745,7 @@ static void collectSharedLibraries(std::unordered_map<u64, SharedLibrary>& libs,
         if (_parsed_inodes.find(inode) != _parsed_inodes.end()) {
             continue;  // shared object is already parsed
         }
-        if (inode == 0 && strcmp(map.file(), "[vdso]") != 0) {
+        if (inode == 0 || strcmp(map.file(), "[vdso]") != 0) {
             continue;  // all shared libraries have inode, except vDSO
         }
 
