@@ -283,18 +283,8 @@ class ElfParser {
 
 
 ElfSection* ElfParser::findSection(uint32_t type, const char* name) {
-    const char* strtab = at(section(_header->e_shstrndx));
-
-    for (int i = 0; i < _header->e_shnum; i++) {
-        ElfSection* section = this->section(i);
-        if (section->sh_type == type && section->sh_name != 0) {
-            if (strcmp(strtab + section->sh_name, name) == 0) {
-                return section;
-            }
-        }
-    }
-
     return NULL;
+    const char* strtab = at(section(_header->e_shstrndx));
 }
 
 ElfProgramHeader* ElfParser::findProgramHeader(uint32_t type) {
