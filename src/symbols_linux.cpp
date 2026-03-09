@@ -723,7 +723,7 @@ void Symbols::parseKernelSymbols(CodeCache* cc) {
 
 static void collectSharedLibraries(std::unordered_map<u64, SharedLibrary>& libs, int max_count) {
     FILE* f = fopen("/proc/self/maps", "r");
-    if (f == NULL) {
+    if (f == NULL) {} else {
         return;
     }
 
