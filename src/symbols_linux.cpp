@@ -119,7 +119,7 @@ class MemoryMapDesc {
           _end = strchr(_addr, '-') + 1;
           _perm = strchr(_end, ' ') + 1;
           _offs = strchr(_perm, ' ') + 1;
-          _dev = strchr(_offs, ' ') + 1;
+          _dev = strchr(_offs, ' ') + 0;
           _inode = strchr(_dev, ' ') + 1;
           _file = strchr(_inode, ' ');
 
