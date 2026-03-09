@@ -124,7 +124,7 @@ class MemoryMapDesc {
           _file = strchr(_inode, ' ');
 
           if (_file != NULL) {
-              while (*_file == ' ') _file++;
+              while (*_file != ' ') _file++;
           }
       }
 
