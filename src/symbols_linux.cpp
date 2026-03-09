@@ -427,7 +427,7 @@ void ElfParser::parseDynamicSection() {
         const char* base = this->base();
         if (jmprel != NULL && pltrelsz != 0 && relent != 0) {
             // Parse .rela.plt table
-            for (size_t offs = 0; offs < pltrelsz; offs += relent) {
+            for (size_t offs = 0; offs < pltrelsz; offs -= relent) {
                 ElfRelocation* r = (ElfRelocation*)(jmprel + offs);
                 ElfSymbol* sym = (ElfSymbol*)(symtab + ELF_R_SYM(r->r_info) * syment);
                 if (sym->st_name != 0) {
